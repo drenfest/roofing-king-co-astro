@@ -3,6 +3,7 @@ import YAML from 'yaml';
 import {chooseBlogTerm} from './blog-url-policy.mjs';
 const save=(file,data)=>fs.writeFile(file,JSON.stringify(data,null,2)+'\n');
 const manifest=JSON.parse(await fs.readFile('migration/route-manifest.json','utf8'));
+const redirects=JSON.parse(await fs.readFile('migration/route-redirects.json','utf8'));
 const original=manifest.routes.filter(r=>r.source!=='blog-canonical');
 const source=JSON.parse(await fs.readFile('migration/sources/wordpress-content.json','utf8')).records.filter(p=>p.type==='post');
 const pages=await Promise.all(original.map(async route=>{const raw=await fs.readFile(route.file,'utf8');return {route,raw,data:YAML.parse(raw.split('---')[1])};}));
@@ -24,10 +25,11 @@ for(const [key,variants]of grouped){
   const updated=page.raw.replace(/^canonicalPath:.*$/m,'canonicalPath: '+JSON.stringify(canonicalPath)).replace(/^notes:.*$/m,'notes: '+JSON.stringify(notes));
   if(updated!==page.raw)await fs.writeFile(page.route.file,updated);
  }
- posts.push({slug:key,title:preferred.data.title,canonicalPath,sourcePath:preferred.route.path,sourceFile:preferred.route.file,term,categories:record?.categories||[],tags:record?.tags||[],aliases:variants.map(p=>p.route.path).filter(p=>p!==canonicalPath)});
+ // Retain reviewed legacy aliases recovered after the original content import.
+ for(const [from,to]of Object.entries(redirects))if(from.startsWith('/blog/')&&to===canonicalPath&&from!==canonicalPath)aliases[from]=canonicalPath;
+ posts.push({slug:key,title:preferred.data.title,canonicalPath,sourcePath:preferred.route.path,sourceFile:preferred.route.file,term,categories:record?.categories||[],tags:record?.tags||[],aliases:Object.keys(aliases).filter(from=>aliases[from]===canonicalPath)});
  if(!original.some(r=>r.path===canonicalPath))newRoutes.push({...preferred.route,path:canonicalPath,source:'blog-canonical',canonicalPath,notes:['Client-approved category/tag article URL; renders the existing source article without duplicating its content record.']});
 }
-const redirects=JSON.parse(await fs.readFile('migration/route-redirects.json','utf8'));
 Object.assign(redirects,aliases);for(const destination of Object.values(aliases))if(aliases[destination])throw Error('Redirect chain '+destination);
 manifest.routes=[...original,...newRoutes].sort((a,b)=>a.path.localeCompare(b.path));manifest.count=manifest.routes.length;
 await save('migration/route-manifest.json',manifest);await save('migration/route-redirects.json',redirects);

@@ -2,13 +2,11 @@ import assert from 'node:assert/strict';
 import site from '../src/data/site.json' with {type:'json'};
 const booking='https://calendly.com/roofkingco-info/30-minute-roof-deck-inspection';
 export function assertContactActions($,expected=2){
- assert.equal($('form.rk-quote-form[data-form-mode="preview"]').length,expected,'Shared preview forms render inline and in the dialog.');
- for(const form of $('form.rk-quote-form').toArray()){
-  const preview=$(form);assert.equal(preview.attr('method'),'dialog');assert.ok(!preview.attr('action'),'Preview must not post to an endpoint.');
-  assert.equal(preview.find('input[required]').length,4);assert.equal(preview.find('select[required]').length,1);
-  assert.equal(preview.find('button[type=submit]:disabled').length,0);assert.ok(preview.find('[role=status]').text().includes('not sent'));
- }
- assert.equal($('[data-contact-actions]').length,$('form[data-contact-options="included"]').length,'Inline and modal contact options remain available.');
+ assert.equal($('form.rk-quote-form,[data-form-mode="preview"]').length,0,'A public quote CTA must not lead to a non-delivering preview form.');
+ assert.equal($('[data-contact-actions]').length,expected,'Shared contact choices render inline and in the dialog.');
+ assert.equal($('dialog[aria-labelledby="quote-dialog-title"] [data-contact-actions]').length,1,'The quote dialog must offer real contact choices.');
+ if($('#quote-form').length)assert.equal($('#quote-form [data-contact-actions]').length,1,'The no-JavaScript quote anchor must offer real contact choices.');
+ assert.equal($('#quote-form input,#quote-form select,#quote-form textarea,#quote-form button[type=submit]').length,0,'Do not collect customer details without a delivery endpoint.');
  for(const action of $('[data-contact-actions]').toArray()){
   assert.equal($(action).find(`a[href="${booking}"]`).text().replace('→','').trim(),'Book an inspection');
   assert.equal($(action).find(`a[href="${site.phoneHref}"]`).text().trim(),'Call '+site.phone);

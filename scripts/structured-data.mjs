@@ -16,12 +16,27 @@ const clean=value=>(value||'').replace(/\s+/g,' ').trim();
 const hash=value=>createHash('sha256').update(value).digest('hex').slice(0,12);
 const reference=id=>({'@id':id});
 const types=node=>Array.isArray(node['@type'])?node['@type']:[node['@type']];
+// This is a quote-only manufacturer catalog, without published product prices
+// or product-specific reviews. Describe its visible information rather than
+// emitting incomplete Product rich-result candidates or inventing commerce data.
+function catalogInformation(product){
+ const facts=[
+  ...(product.brand?.name?[`Brand: ${product.brand.name}`]:[]),
+  ...(product.category?[`Category: ${product.category}`]:[]),
+  ...(product.additionalProperty||[]).map(spec=>`${spec.name}: ${spec.value}`),
+  ...(product.color?.length?[`Colors: ${product.color.join(', ')}`]:[])
+ ];
+ return {'@type':'WebPageElement','@id':product['@id'],name:product.name,...(product.url?{url:product.url}:{}),
+  ...(product.description?{description:product.description}:{}),...(product.image?{image:product.image}:{}),
+  ...(product.url?{isPartOf:reference(product.url+'#webpage')}:{}),...(facts.length?{text:facts.join('; ')}:{})};
+}
 export const serializeSchema=value=>JSON.stringify(value).replace(/</g,'\\u003c').replace(/\u2028/g,'\\u2028').replace(/\u2029/g,'\\u2029');
 export const schemaPathname=(file,root='dist')=>'/'+path.relative(root,file).replaceAll('\\','/').replace(/(?:^|\/)index\.html$/,'/').replace(/^\//,'');
 
 /** Compile one linked graph from the components actually rendered on this page.
  * Runs only on the server/build. No schema library or extra JavaScript reaches the browser.
- * Existing authored Service/Product/BlogPosting records remain the source of truth.
+ * Existing authored Service/BlogPosting records remain the source of truth.
+ * Quote-only product information is derived from the visible catalog components.
  */
 export function completeStructuredData(html,{pathname}={}){
  const $=load(html);
@@ -50,6 +65,7 @@ export function completeStructuredData(html,{pathname}={}){
  else if(url.pathname==='/faq/')pageType='FAQPage';
  else if(url.pathname==='/past-projects/'||url.pathname.startsWith('/past-projects/project/'))pageType='ImageGallery';
  else if(/^\/(?:category|tag)\//.test(url.pathname)||['/blog/','/blog/categories/','/blog/topics/','/offers/','/service-areas/','/reviews/'].includes(url.pathname)||main.find('[data-service-family=local],.rk-product-hub-cards,.rk-service-product-grid').length)pageType='CollectionPage';
+ if(main.find('article.rk-product-card-detail').length)pageType='ItemPage';
  const page={'@type':pageType,'@id':pageId,url:pageUrl,name,description,inLanguage:'en-US',isPartOf:reference(websiteId),publisher:reference(businessId)};
  if(['AboutPage','ContactPage'].includes(pageType))page.about=reference(businessId);
  const parts=[];
@@ -58,14 +74,13 @@ export function completeStructuredData(html,{pathname}={}){
  $('script[type="application/ld+json"]').each((_i,el)=>{const parsed=JSON.parse($(el).text());old.push(...(parsed['@graph']||[parsed]));});
  // Retain authored facts while normalizing identifiers and relationships.
  for(const original of old){
-  const type=types(original).find(type=>['Service','Product','BlogPosting','BreadcrumbList'].includes(type));
+  const type=types(original).find(type=>['Service','BlogPosting','BreadcrumbList'].includes(type));
   if(!type)continue;
   // A collection's product cards and companion entities are not its main product.
-  const primaryId=pageUrl+({Service:'#service',Product:'#product',BlogPosting:'#article',BreadcrumbList:'#breadcrumb'}[type]);
+  const primaryId=pageUrl+({Service:'#service',BlogPosting:'#article',BreadcrumbList:'#breadcrumb'}[type]);
   if(original['@id']&&original['@id']!==primaryId)continue;
-  if(type==='Product'&&!main.find('article.rk-product-card-detail').length)continue;
   const node={...original};delete node['@context'];
-  node['@id']=pageUrl+({Service:'#service',Product:'#product',BlogPosting:'#article',BreadcrumbList:'#breadcrumb'}[type]);
+  node['@id']=pageUrl+({Service:'#service',BlogPosting:'#article',BreadcrumbList:'#breadcrumb'}[type]);
   if(type==='BreadcrumbList'){page.breadcrumb=add(node);continue;}
   node.url=pageUrl;node.mainEntityOfPage=reference(pageId);
   if(type==='Service')node.provider=reference(businessId);
@@ -75,7 +90,6 @@ export function completeStructuredData(html,{pathname}={}){
    if(post){if(post.categories.length)node.articleSection=post.categories;if(post.tags.length)node.keywords=post.tags;}
    add({'@type':'Blog','@id':absolute('/blog/')+'#blog',url:absolute('/blog/'),name:'Roof King blog',publisher:reference(businessId),inLanguage:'en-US'});
   }
-  if(type==='Product')page['@type']='ItemPage';
   page.mainEntity=add(node);
  }
  // The approved roofing reference predates the other service-layout schemas.
@@ -123,7 +137,7 @@ export function completeStructuredData(html,{pathname}={}){
   if(!unique.length)return;
   const entries=unique.map((item,index)=>({
    '@type':'ListItem',position:index+1,name:item.name,url:item.url,
-   item:{'@type':item.type||'WebPage','@id':item.url+(item.type==='BlogPosting'?'#article':item.type==='Product'?'#product':'#webpage'),url:item.url,name:item.name,
+   item:{'@type':item.type||'WebPage','@id':item.url+(item.type==='BlogPosting'?'#article':'#webpage'),url:item.url,name:item.name,
     ...(item.type==='BlogPosting'?{headline:item.name}:{}),
     ...(item.description?{description:item.description}:{}),
     ...(item.image?{image:item.image}:{}),
@@ -175,11 +189,13 @@ export function completeStructuredData(html,{pathname}={}){
   const material=specs.find(spec=>spec.name.toLowerCase()==='material');if(material)product.material=material.value;
   const colors=[...new Set(card.find('.rk-product-swatches a[title]').toArray().map(el=>clean($(el).attr('title'))).filter(Boolean))];if(colors.length)product.color=colors;
   const category=text(card.find('.rk-product-card-heading .rk-home-eyebrow').first());if(category)product.category=category;
+  const information=catalogInformation(product);
   if(productUrl===pageUrl){
    const parent=main.find('[data-product-parent] a[href]').first();
-   if(parent.length)product.isAccessoryOrSparePartFor=reference(absolute(parent.attr('href'))+'#product');
+   if(parent.length)information.mentions=reference(absolute(parent.attr('href'))+'#product');
+   if(card.hasClass('rk-product-card-detail'))page.mainEntity=reference(id);
   }
-  add(product);products.push({name:product.name,url:productUrl,type:'Product',image:product.image,description:product.description});
+  add(information);products.push({name:product.name,url:productUrl,type:'ItemPage',image:product.image,description:product.description});
  });
  if(products.length&&!main.find('article.rk-product-card-detail').length)itemList('product-catalog',text(main.find('[data-component=ProductGrid] h2').first())||'Manufacturer products',products);
  const companionProducts=[];
@@ -187,8 +203,9 @@ export function completeStructuredData(html,{pathname}={}){
   const card=$(el),href=card.find('a.rk-companion-internal[href]').attr('href'),id=href?absolute(href)+'#product':pageUrl+'#companion-'+card.attr('data-companion');
   const product={'@type':card.attr('data-companion-type')||'Product','@id':id,...(href?{url:absolute(href)}:{}),name:text(card.children('h3,h4').first()),description:text(card.children('p').not('.rk-home-eyebrow,.rk-companion-location').first()),...(card.attr('data-companion-type')?card.attr('data-companion-type')==='Product'&&card.attr('data-companion-brand')?{brand:{'@type':'Brand',name:card.attr('data-companion-brand')}}:{}:{brand:{'@type':'Brand',name:'GAF'}})};
   const image=card.find('.rk-accessory-photo img').first();if(image.length)product.image=imageFor(image);
-  if(product['@type']==='Product'&&page.mainEntity&&types(nodes.get(page.mainEntity['@id'])||{}).includes('Product'))product[card.attr('data-companion-type')?'isRelatedTo':'isAccessoryOrSparePartFor']=page.mainEntity;
-  companionProducts.push(add(product));
+  const information=product['@type']==='Product'?catalogInformation(product):product;
+  if(product['@type']==='Product'&&page.mainEntity)information.mentions=page.mainEntity;
+  companionProducts.push(add(information));
  });
  if(companionProducts.length)part({'@type':'WebPageElement','@id':pageUrl+'#companion-products-section',name:'Companion products and system components',about:companionProducts});
 

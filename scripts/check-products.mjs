@@ -70,8 +70,10 @@ for(const [path,data]of Object.entries(detailRecords).filter(([,data])=>catalog[
   const schemas=detail('script[type="application/ld+json"]').toArray().flatMap(e=>{const schema=JSON.parse(detail(e).text());return schema['@graph']||[schema];});
   const breadcrumbs=schemas.find(s=>s['@type']==='BreadcrumbList');
   assert.deepEqual(breadcrumbs.itemListElement.map(i=>i.name),labels);
-  assert.equal(schemas.find(s=>s['@type']==='Product').name,data.title);
-  assert.equal(schemas.find(s=>s['@type']==='Product').offers,undefined);
+  const information=schemas.find(s=>s['@id']==='https://www.roofkingco.com'+path+'#product');
+  assert.equal(information['@type'],'WebPageElement');assert.equal(information.name,data.title);
+  assert.equal(schemas.some(s=>s['@type']==='Product'),false,'Quote-only catalog does not claim an incomplete product rich result.');
+  assert.equal(information.offers,undefined);
   assert.equal(detail('.rk-product-details details').length,0);
   assert.equal(detail('[data-product-panel]').length,3);
   assert.equal(detail('#specifications dl > div').length,catalog[data.key].specs.length);

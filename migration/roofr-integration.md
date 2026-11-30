@@ -13,9 +13,9 @@ Verified October 17, 2026 through the signed-in Roof King & Restoration account.
 
 ## Implemented in the site
 
-Both `/roof-calculator/` and `/roofing-calculator/` retain their existing page content, URL and canonical and now include `RoofrEstimator.svelte`. It loads the official iframe only after the visitor starts the estimator. A direct share link works without JavaScript and provides an embed fallback. No price calculation is duplicated in the site's JavaScript.
+Both `/roof-calculator/` and `/roofing-calculator/` retain their existing page content, URL and canonical and include `RoofrEstimator.svelte`. The component renders the official iframe directly. A direct share link works without JavaScript and provides an embed fallback. No price calculation is duplicated in the site's JavaScript.
 
-The native homepage quote form remains disconnected and disabled. No test customer or job has been created. No live Roofr configuration was changed.
+Custom website-form delivery remains unconfigured. Production quote CTAs now offer the confirmed phone and existing Calendly booking choices in the inline card and modal; the unused QuoteForm authoring preview is not rendered to visitors. No test customer or job has been created. No live Roofr configuration was changed.
 
 ## Quote form delivery to finish
 

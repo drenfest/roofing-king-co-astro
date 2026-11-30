@@ -53,7 +53,7 @@ Mule-Hide authoring: crawl-mulehide-catalog.mjs (also reached through import-mul
 ## Shared build integrations
 
 - html-attributes.mjs and src/middleware.ts enforce complete link/image attributes consistently in development and builds. Author correct markup first.
-- structured-data.mjs derives one linked graph from visible rendered components. Preserve canonical product/companion IDs, CollectionPage vs ItemPage classification, exact FAQs, source-specific materials/colors/documents and visible illustration disclosures. Extend the compiler and check-structured-data.mjs together. Do not invent offers, ratings, stock, jobs, actions or dates.
+- structured-data.mjs derives one linked graph from visible rendered components. The quote-only catalog uses ItemPage/CollectionPage, canonical page lists and WebPageElement information fragments, not incomplete Product rich-result claims. Stable #product fragment IDs identify visible catalog information; rendered brands/specifications/colors remain text, manufacturer PDFs remain linked DigitalDocument records and companion mentions retain canonical targets. Preserve exact FAQs and visible illustration disclosures. Extend the compiler and check-structured-data.mjs together. Do not invent offers, ratings, stock, jobs, actions or dates. Product-rich-result markup needs separately verified visible price or product-review evidence before it can be introduced.
 - sitemap.mjs writes canonical public URLs and filters aliases, redirects, internal review/error pages. It is not a reason to rename source routes.
 - context-output.mjs removes source-only context/entry documents from dist. Context files under src/pages must still use _ai-context.md to prevent route generation in the first place.
 

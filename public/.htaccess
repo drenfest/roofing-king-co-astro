@@ -4,7 +4,23 @@ Options -Indexes
 ErrorDocument 404 /404.html
 <IfModule mod_rewrite.c>
   RewriteEngine On
+  # BEGIN LEGACY URL RECOVERY
+  RewriteRule ^Home/?$ / [R=301,L,NE]
+  RewriteRule ^home/?$ / [R=301,L,NE]
+  RewriteRule ^home\.htm/?$ / [R=301,L,NE]
+  RewriteRule ^Home\.htm/?$ / [R=301,L,NE]
+  RewriteRule ^project-gallery/?$ /past-projects/ [R=301,L,NE]
+  RewriteRule ^project-gallery/1257954/?$ /past-projects/project/1706301/ [R=301,L,NE]
+  RewriteRule ^project-gallery/roofing-columbus-oh-village-dr-1257958/?$ /past-projects/project/1706305/ [R=301,L,NE]
+  RewriteRule ^project-gallery/roofing-columbus-oh-edenburgh-dr-s-1257954/?$ /past-projects/project/1706301/ [R=301,L,NE]
+  RewriteRule ^project-gallery/roofing-london-ohio-thames-ct-1257967/www\.roofkingco\.com/roofing/?$ /roofing/ [R=301,L,NE]
+  # END LEGACY URL RECOVERY
   # BEGIN BLOG REDIRECTS
+  RewriteRule ^blog/how-to-know-if-you-need-a-roof-repair-or-roof-replacement/?$ /blog/roof-repair/how-to-know-if-you-need-a-roof-repair-or-roof-replacement/ [R=301,L,NE]
+  RewriteRule ^blog/why-nows-the-time-to-schedule-christmas-light-installation/?$ /blog/seasonal/why-nows-the-time-to-schedule-christmas-light-installation/ [R=301,L,NE]
+  RewriteRule ^blog/how-to-spot-roof-damage-this-storm-season/?$ /blog/roofing/how-to-spot-roof-damage-this-storm-season/ [R=301,L,NE]
+  RewriteRule ^blog/why-gutter-guard-installation-in-columbus-oh-is-a-good-idea/?$ /blog/gutters/why-gutter-guard-installation-in-columbus-oh-is-a-good-idea/ [R=301,L,NE]
+  RewriteRule ^blog/p\.260622000/roofing-contractors-dublin-oh-what-homeowners-should-know-before-hiring-a/?$ /blog/roofing/best-roofing-contractors-dublin-oh-what-homeowners-should-know-before-hiring-a/ [R=301,L,NE]
   RewriteRule ^blog/best-roofing-contractors-dublin-oh-what-homeowners-should-know-before-hiring-a/?$ /blog/roofing/best-roofing-contractors-dublin-oh-what-homeowners-should-know-before-hiring-a/ [R=301,L,NE]
   RewriteRule ^blog/p\.260622000/best-roofing-contractors-dublin-oh-what-homeowners-should-know-before-hiring-a/?$ /blog/roofing/best-roofing-contractors-dublin-oh-what-homeowners-should-know-before-hiring-a/ [R=301,L,NE]
   RewriteRule ^blog/columbus-roofs-face-wind-gusts-over-40-mph-during-fall-stormsenough-to-lift/?$ /blog/roofing/columbus-roofs-face-wind-gusts-over-40-mph-during-fall-stormsenough-to-lift/ [R=301,L,NE]

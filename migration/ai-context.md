@@ -125,6 +125,7 @@ Parent guidance: [repository](../ai-context.md).
 - [service-section-photography-review-2026-11-01.json](service-section-photography-review-2026-11-01.json)
 - [siding-content-review-2026-11-01.json](siding-content-review-2026-11-01.json)
 - [siding-guide-images.json](siding-guide-images.json)
+- [site-repair-2026-11-29.md](site-repair-2026-11-29.md)
 - [storm-banner-image.json](storm-banner-image.json)
 - [storm-content-review-2026-11-01.json](storm-content-review-2026-11-01.json)
 - [structured-data-review.md](structured-data-review.md)

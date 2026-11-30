@@ -25,7 +25,7 @@ function topic(family){
  return family==='local'?'all':'roofing';
 }
 for(const [path,family] of [['/','all'],['/past-projects/','all'],['/roofing/','roofing'],['/roofing/gaf/types/','gaf-catalog'],...Object.entries(editorial).map(([path,data])=>[path,data.family])]){
- const $=cheerio.load(await fs.readFile('dist'+path+'index.html','utf8'));
+ const $=cheerio.load(await fs.readFile('dist'+path+'index.html','utf8'),{scriptingEnabled:false});
  const gallery=$('.rk-editorial-gallery');if(editorial[path]?.reviewPresentation?.hideGallery){assert.equal(gallery.length,0,path+' omits irrelevant residential photos');continue;}assert.equal(gallery.length,1,path+' needs one gallery.');
  const expected=family==='all'?'all':topic(family);
  assert.equal(gallery.attr('data-gallery-topic'),expected,path);
@@ -36,13 +36,23 @@ for(const [path,family] of [['/','all'],['/past-projects/','all'],['/roofing/','
   if(expected!=='all')assert.ok(photo.tags.includes(expected),path+' must use topic-matched photos.');
   if(['gaf','certification','gaf-catalog'].includes(family))assert.ok(!photo.tags.includes('metal'));
  }
- assert.equal(gallery.find('.rk-gallery-page:not([hidden])').length,1,'Only one SSR group is visible.');
+ assert.equal(gallery.find('.rk-gallery-page').length,1,'Only the active photo group is rendered; hidden groups must not inflate HTML or the DOM.');
+ assert.equal(gallery.find('.rk-gallery-page:not([hidden])').length,1,'The SSR photo group is visible.');
  for(const group of gallery.find('.rk-gallery-page').toArray())assert.ok($(group).find('.rk-project-gallery-item').length<=4,'At most four desktop photos per group.');
  for(const image of gallery.find('img').toArray()){
   assert.equal($(image).attr('loading'),'lazy');assert.ok($(image).attr('width')&&$(image).attr('height')&&$(image).attr('srcset'));
  }
  assert.equal($('header a[href="/gallery/"],header a[href="/#projects"]').length,0,'Gallery removed from menu.');
- if(family==='all')assert.equal(rendered.length,library.items.length,'Full gallery page contains the complete retained library.');
+ const fallback=gallery.find('noscript .rk-gallery-fallback a');
+ assert.equal(rendered.length,Math.min(4,fallback.length),'SSR renders only the first desktop photo group.');
+ assert.equal(new Set(fallback.toArray().map(item=>$(item).attr('href'))).size,fallback.length,'Fallback photograph links are unique.');
+ for(const link of fallback.toArray()){
+  const photo=sourceByAsset.get($(link).attr('href'));assert.ok(photo,'Every no-JS fallback link retains a real optimized library source.');
+  if(expected!=='all')assert.ok(photo.tags.includes(expected),path+' fallback must retain topic-matched photos.');
+  if(['gaf','certification','gaf-catalog'].includes(family))assert.ok(!photo.tags.includes('metal'));
+  if(family==='local')assert.ok(!['company','other'].includes(photo.kind),'Local no-JS fallback excludes company and unrelated references.');
+ }
+ if(family==='all')assert.equal(fallback.length,library.items.length,'The complete retained library stays accessible without JavaScript.');
  if(family==='local')for(const card of rendered.toArray())assert.ok(!['company','other'].includes($(card).attr('data-photo-kind')),'Local exterior galleries exclude company and unrelated references.');
 }
 const inventory=JSON.parse(await fs.readFile('migration/client-gallery-inventory.json','utf8'));

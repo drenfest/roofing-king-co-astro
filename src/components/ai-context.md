@@ -35,7 +35,7 @@ Read the root handbook and the page family's data/layout maps first. This direct
 | Blog navigation | BlogNavigation | Shared aside on main hubs, category/topic archives and articles; include this article's real categories/topics |
 | Reviews | ReviewSection / ReviewCard / ReviewCollection | Verified excerpts, author/date/ratings and external platform references; no fabricated local reviews or aggregate score |
 | Service areas | ServiceAreaMap / LocationServiceLinks / CoverageSection | Local boundary data and existing route descendants, filterable cards, nested service links, hero and keyboard fallback |
-| Quote / booking | QuoteSection / QuoteExperience / QuoteForm / ContactActions | Shared CTA, wide desktop modal, short heading, native dialog focus/Escape; render preview fields with native validation and local-only feedback, plus real booking/phone links; never imply delivery or add a backend without authorization; use the single ivory quote card; set inlineActions=false when the adjacent copy already provides phone/booking actions; preserve #quote-form anchors and native dialog focus/Escape |
+| Quote / booking | QuoteSection / QuoteExperience / ContactActions | Shared CTA, compact desktop modal, short heading, native dialog focus/Escape; every production quote path offers the existing Calendly booking and confirmed phone links instead of collecting details in a non-delivering form. Preserve #quote-form and its no-JavaScript contact choices. inlineActions remains accepted for compatibility but may not hide the real contact choices. QuoteForm is an unused authoring preview until a real intake is explicitly connected and delivery verified; never imply delivery or add a backend without authorization |
 | Estimator | RoofrEstimator | Branded charcoal introduction and ivory tool frame, stacked on mobile. Immediately rendered Roofr iframe and direct fallback on local, review and production hosts. Roofr controls the cross-origin form interior; do not crop or cover its controls or impersonate its workflow |
 | Header / menu image | SiteHeader / MegaMenu / MenuPreview | Desktop hover + focus, stable connected columns, nested full-width mobile rows and source menu atlas; all route links work without JS |
 | Shared identity / trust | SiteFooter / Breadcrumbs / TrustStrip / CredentialsSection | Central identity, actual badges, correct destinations and heading context |
@@ -43,6 +43,8 @@ Read the root handbook and the page family's data/layout maps first. This direct
 | Motion | SiteMotion | Reduced-motion-aware feedback and native document transitions; never animate drag position or hide initial content |
 
 HomeServices, HomeTrust, HomeConfidence, HomeWorkmanship and HomeCardSection are homepage compositions of these shared conventions. ProcessSteps, ServiceTopics and compatibility-oriented components remain for retained consumers; do not restore the removed numbered process block on new pages. RouteReview is internal review tooling, not customer navigation.
+
+ProjectGallery renders only the active photo group in SSR and the hydrated DOM. Retain complete item data for filters/lightbox and every original-image link in the noscript fallback. Do not restore hidden card groups.
 
 ## Extension workflow
 

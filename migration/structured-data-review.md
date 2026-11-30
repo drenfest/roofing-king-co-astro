@@ -1,6 +1,22 @@
 # Schema.org coverage and validation
 
-Updated October 29, 2026. Local implementation; no commit, push or deployment performed in this pass.
+## November 29, 2026: Product snippet correction
+
+Google reported `Either "offers", "review", or "aggregateRating" should be specified`. The compiler had emitted Product entities for the quote-only manufacturer catalog while deliberately omitting all three. Schema.org vocabulary validity did not make these entities eligible for Google's Product rich results.
+
+The compiler now describes rendered catalog information with WebPageElement fragments and links product destinations as ItemPage records. Detail pages retain ItemPage and collections retain CollectionPage. Stable canonical `#product` fragment IDs, visible product names, photos, descriptions, manufacturer brands, specifications, colors and PDF references are preserved; brands/specifications/colors are represented as the information fragment's text. Parent and companion references use the CreativeWork `mentions` relationship. Existing authored bare Product JSON-LD is replaced by the shared compiler rather than reaching the final page graph.
+
+This policy covers all 268 current product-detail records and their rendered collection/companion occurrences (41 product collection records). The full graph check now rejects Product, Offer, AggregateOffer, Review and AggregateRating claims, while checking visible catalog facts, canonical references, page classifications and reprocessing idempotency. Product-specific catalog checks use the same information-fragment contract.
+
+No free/zero-dollar offer, speculative price, availability, company review repurposed as a product review, or aggregate rating was added. This removes unsupported product-rich-result candidates; it does not make the catalog eligible for Product snippets, guarantee ordinary indexing, or prove that Google's saved report has refreshed. Product rich results require real published qualifying evidence before a separately tested supported implementation can be introduced.
+
+Primary requirements: [Google Product snippet requirements](https://developers.google.com/search/docs/appearance/structured-data/product-snippet#product), [single-product page guidance](https://developers.google.com/search/docs/appearance/structured-data/product-snippet#guidelines), and Schema.org [WebPageElement](https://schema.org/WebPageElement), [text](https://schema.org/text), [mentions](https://schema.org/mentions).
+
+Implementation is local; release verification and live Google report validation remain separate steps.
+
+## Historical October 29, 2026 coverage
+
+The following is the original implementation record. Its Product policy and counts are superseded by the November 29 correction above.
 
 The shared server/build compiler emits one linked JSON-LD graph per canonical content page. It ships no additional application JavaScript and makes no runtime schema requests. Aliases, redirects, errors and internal review pages do not create duplicate canonical entities.
 

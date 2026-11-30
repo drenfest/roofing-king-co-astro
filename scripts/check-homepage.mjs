@@ -5,7 +5,7 @@ import fs from 'node:fs/promises';
 import assert from 'node:assert/strict';
 import * as cheerio from 'cheerio';
 const html = await fs.readFile('dist/index.html', 'utf8');
-const $ = cheerio.load(html);
+const $ = cheerio.load(html,{scriptingEnabled:false});
 assert.equal($('[data-homepage-build="astro-components"]').length, 1, 'Homepage must use the native component route.');
 assert.equal($('h1').length, 1);
 assert.equal($('.rk-home-service-card').length, 8);
@@ -24,7 +24,11 @@ for(const review of featuredReviews){
   assert.ok(card.find('p').text().includes(review.description),'Keep the verified excerpt intact.');
 }
 const galleryLibrary=JSON.parse(await fs.readFile('src/data/project-gallery.json','utf8'));
-assert.equal($('.rk-project-gallery-item').length,galleryLibrary.items.length,'Every retained gallery photo must exist in server-rendered HTML.');
+assert.equal($('.rk-project-gallery-item').length,Math.min(4,galleryLibrary.items.length),'Only the active gallery group should inflate homepage markup.');
+assert.equal($('.rk-gallery-page').length,1,'Do not render hidden photo groups on the homepage.');
+const galleryFallback=$('noscript .rk-gallery-fallback a');
+assert.equal(galleryFallback.length,galleryLibrary.items.length,'Every retained photograph remains accessible in the no-JS fallback.');
+assert.equal(new Set(galleryFallback.toArray().map(item=>$(item).attr('href'))).size,galleryLibrary.items.length,'Each retained photograph has a unique fallback link.');
 assert.equal($('[data-component=FAQSection] details').length, JSON.parse(await fs.readFile('src/data/home.json','utf8')).faq.items.length);
 assert.equal($('dialog').length, 2);
 assertContactActions($);

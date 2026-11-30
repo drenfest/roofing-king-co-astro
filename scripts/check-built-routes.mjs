@@ -4,6 +4,20 @@ const {routes}=JSON.parse(await fs.readFile('migration/route-manifest.json','utf
 const failures=[];const missingAssets=new Set();const brokenLinks=new Set();
 const paths=new Set(routes.map(r=>r.path));
 const redirects=JSON.parse(await fs.readFile('migration/route-redirects.json','utf8'));
+const apache=await fs.readFile('public/.htaccess','utf8');
+const permanentRules=apache.split('\n').map(line=>line.trim().match(/^RewriteRule (\S+) (\S+) \[R=301,L,NE\]$/)).filter(Boolean);
+for(const [alias,destination]of Object.entries(redirects)){
+ const targetPath=destination.split(/[?#]/)[0];
+ if(!routes.some(route=>route.path===targetPath&&route.canonicalPath===targetPath)||redirects[targetPath])failures.push('Redirect must have a direct canonical destination '+alias);
+ // Apache preserves the incoming query when no replacement query or QSD flag is present.
+ if(!permanentRules.some(rule=>new RegExp(rule[1]).test(alias.slice(1))&&new RegExp(rule[1]).test(alias.slice(1,-1))&&rule[2]===destination))failures.push('Missing query-preserving permanent redirect '+alias);
+ let html;try{html=await fs.readFile('dist'+alias+'index.html','utf8');}catch{failures.push('Missing static redirect fallback '+alias);continue;}
+ const $=cheerio.load(html);
+ if(!$('meta[http-equiv="refresh"]').attr('content')?.endsWith('url='+destination))failures.push('Invalid static redirect fallback '+alias);
+}
+for(const retired of ['/careers/detail/','/offers/new-year-specials/','/Employment-Form','/v2/track']){
+ if(redirects[retired]||redirects[retired+'/']||permanentRules.some(rule=>new RegExp(rule[1]).test(retired.slice(1))))failures.push('Unsupported legacy URL must remain a 404 '+retired);
+}
 const navigation=JSON.parse(await fs.readFile('src/data/navigation.json','utf8'));
 const navigationLinks=[];function collect(items){for(const item of items){navigationLinks.push(item.href);collect(item.children);}}collect(navigation.items);
 if(new Set(navigationLinks).size!==navigationLinks.length)failures.push('Duplicate primary menu destinations');
