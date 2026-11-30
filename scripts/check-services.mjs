@@ -9,10 +9,12 @@ import YAML from 'yaml';
 const editorial=JSON.parse(await fs.readFile('src/data/service-editorial.json','utf8'));
 const pages=JSON.parse(await fs.readFile('src/data/service-pages.json','utf8'));
 const placements=JSON.parse(await fs.readFile('src/data/site-structure.json','utf8')).pages;
+const galleryLibrary=JSON.parse(await fs.readFile('src/data/project-gallery.json','utf8'));
+const galleryMedia=JSON.parse(await fs.readFile('src/data/gallery-media.json','utf8'));
 const clean=s=>s.replace(/\s+/g,' ').trim();
 for(const [path,data] of Object.entries(pages)){
   if(editorial[path] && path!=='/roofing/')continue; // Intentional authored replacement; verified below.
-  const $=cheerio.load(await fs.readFile('dist'+path+'index.html','utf8'));
+  const $=cheerio.load(await fs.readFile('dist'+path+'index.html','utf8'),{scriptingEnabled:false});
   assert.equal($('[data-service-build="astro-components"]').length,1,path);
   assert.equal($('main').length,1,'Single main landmark on '+path);
   assert.equal($('h1').length,1);
@@ -70,7 +72,13 @@ for(const [path,data] of Object.entries(pages)){
   const requiredLinks=before('.rk-page-section:not(.rk-page-final-cta) a[href^="/"]').filter((i,e)=>!before(e).closest('.rk-page-service-cta').length).map((i,e)=>before(e).attr('href')).get();
   for(const href of requiredLinks)assert.ok($(`main a[href="${href}"]`).length,'Lost contextual link '+href);
   if(path==='/cleveland-oh/roofing/'){assert.equal($('[data-component=ServiceGuide]').length,0);assert.equal($('[data-component=MediaContentRow]').length,4);assert.equal($('.rk-media-content-row img').length,4);assert.ok($('a[href="/products/roofing/"]').length);assert.ok($('a[href="/roofing/gaf/types/"]').length);assert.equal($('main pre,main code').length,0,'Imported markup must not display as source code');}
-  const galleryLibrary=JSON.parse(await fs.readFile('src/data/project-gallery.json','utf8'));assert.equal($('.rk-project-gallery-item').length,galleryLibrary.items.filter(item=>item.tags.includes('roofing')&&!item.tags.includes('metal')).length);
+  const gallery=$('.rk-editorial-gallery');
+  const expectedGalleryLinks=galleryLibrary.items.filter(item=>item.tags.includes('roofing')&&!item.tags.includes('metal')).map(item=>galleryMedia[item.src].variants.at(-1).src);
+  assert.equal(gallery.length,1,'Retain one topic-filtered service gallery: '+path);
+  assert.equal(gallery.find('.rk-gallery-page').length,1,'Only the active photo group is rendered: '+path);
+  assert.equal(gallery.find('.rk-gallery-page[hidden]').length,0,'The active photo group is visible: '+path);
+  assert.deepEqual(gallery.find('.rk-project-gallery-item').toArray().map(item=>$(item).attr('href')),expectedGalleryLinks.slice(0,4),'SSR retains the first desktop group of topic-matched photos: '+path);
+  assert.deepEqual(gallery.find('noscript .rk-gallery-fallback a').toArray().map(item=>$(item).attr('href')),expectedGalleryLinks,'Every topic-matched photograph remains accessible without JavaScript: '+path);
   const faq=data.sections.find(s=>s.type==='faq');assert.equal($('.rk-service-faq details').length,faq?.items.length||0);
 }
 console.log('Approved reference and retained product catalog checks passed.');

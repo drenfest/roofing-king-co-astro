@@ -33,7 +33,14 @@ try{
   assert.ok($('#product-comparison td a.rk-comparison-source').length);
   for(const f of model.filters)for(const option of f.options){const matches=model.alternatives.filter(a=>matchesSpecifications(a,{[f.key]:option}));assert.ok(matches.length>0);}
   for(const img of $('#product-comparison img').toArray()){assert.ok($(img).attr('alt'));assert.ok($(img).attr('width'));assert.equal($(img).attr('loading'),'lazy');}
-  const graph=$('script[type="application/ld+json"]').toArray().flatMap(e=>{const s=JSON.parse($(e).text());return s['@graph']||[s];});assert.ok(graph.some(n=>n['@type']==='Table'));assert.ok(graph.some(n=>n['@type']==='Product'));
+  const graph=$('script[type="application/ld+json"]').toArray().flatMap(e=>{const s=JSON.parse($(e).text());return s['@graph']||[s];});assert.ok(graph.some(n=>n['@type']==='Table'));
+  const canonical=$('link[rel=canonical]').attr('href');assert.equal(canonical,'https://www.roofkingco.com'+p.href,p.id);
+  const page=graph.find(n=>n['@id']===canonical+'#webpage'),information=graph.find(n=>n['@id']===canonical+'#product');
+  assert.equal(page?.['@type'],'ItemPage','Comparison belongs to its current product detail page: '+p.id);
+  assert.equal(information?.['@type'],'WebPageElement','Current product retains informational catalog metadata: '+p.id);
+  assert.equal(information.name,$('article.rk-product-card-detail .rk-product-card-title').first().text().replace(/\s+/g,' ').trim(),p.id);
+  assert.equal(information.isPartOf?.['@id'],page['@id'],p.id);assert.equal(page.mainEntity?.['@id'],information['@id'],p.id);
+  assert.equal(graph.some(n=>n['@type']==='Product'),false,'Quote-only comparisons must not claim an incomplete Product rich result: '+p.id);
  }
  assert.equal(charts,72);assert.deepEqual([...unpublished],['norandex-home-accents/thickness']);
  assert.ok(maxBytes<80000);assert.ok(maxGzip<14000);
