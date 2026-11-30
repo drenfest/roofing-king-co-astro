@@ -52,6 +52,8 @@ Mule-Hide authoring: crawl-mulehide-catalog.mjs (also reached through import-mul
 
 ## Shared build integrations
 
+- cloudways-redirects.mjs checks the application Web Rules record against every registered alias, both slash forms, capture targets, queries, retained routes and unsupported legacy endpoints. check-built-routes.mjs runs the source fixture; check-cloudways-review.mjs independently requires HTTP 301 responses and exact HTTPS Location targets after deployment. Only the two explicitly recorded legacy .htm forms may first normalize their final slash with one identical-origin/path/query HTTPS 301. Static meta-refresh fallback files alone do not prove live redirects.
+
 - html-attributes.mjs and src/middleware.ts enforce complete link/image attributes consistently in development and builds. Author correct markup first.
 - structured-data.mjs derives one linked graph from visible rendered components. The quote-only catalog uses ItemPage/CollectionPage, canonical page lists and WebPageElement information fragments, not incomplete Product rich-result claims. Stable #product fragment IDs identify visible catalog information; rendered brands/specifications/colors remain text, manufacturer PDFs remain linked DigitalDocument records and companion mentions retain canonical targets. Preserve exact FAQs and visible illustration disclosures. Extend the compiler and check-structured-data.mjs together. Do not invent offers, ratings, stock, jobs, actions or dates. Product-rich-result markup needs separately verified visible price or product-review evidence before it can be introduced.
 - sitemap.mjs writes canonical public URLs and filters aliases, redirects, internal review/error pages. It is not a reason to rename source routes.
@@ -127,6 +129,7 @@ Parent guidance: [repository](../ai-context.md).
 - [check-sitemap.mjs](check-sitemap.mjs)
 - [check-structured-data.mjs](check-structured-data.mjs)
 - [check-warranty-page.mjs](check-warranty-page.mjs)
+- [cloudways-redirects.mjs](cloudways-redirects.mjs)
 - [component-audit-template.html](component-audit-template.html)
 - [contact-checks.mjs](contact-checks.mjs)
 - [context-output.mjs](context-output.mjs)

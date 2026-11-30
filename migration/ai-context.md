@@ -8,6 +8,7 @@ This directory separates preserved evidence, authoring inputs, review records an
 
 - route-manifest.json is the required route/file/canonical contract; url-inventory.json retains the original protected URL evidence. Do not broad-redirect weak pages or delete a distinct service URL during polishing.
 - route-redirects.json records approved redirects, including blog canonical migrations. Preserve aliases and query/hash behavior. Navigation and breadcrumb changes do not automatically change it.
+- cloudways-redirect-rules.json is the reviewed application Web Rules configuration derived from that registry. The current Nginx application bypasses Apache redirects for static paths. Keep exact Source expressions, fixed HTTPS targets/captures and query handling synchronized; do not substitute wildcard Source plus URI-condition captures. Configuration edits require live HTTP verification independently of repository deployment.
 - sources/ contains original exports and source-backed product/media inputs. Preserve originals; adjust an explicit adapter or authored runtime data instead of rewriting history to match a preferred design.
 - service-review-batch-*.json, service-section galleries and source-copy reports document the ten-page review cycle. Read the latest actual files for progress; an older master review or PDF is not proof the current pages are still unimplemented.
 - Product/media optimization reports connect source URLs/hashes to variants, dimensions, byte budgets and provenance. Do not label supplied references or manufacturer images as a local completed job.
@@ -36,6 +37,7 @@ Parent guidance: [repository](../ai-context.md).
 - [client-gallery-review.md](client-gallery-review.md)
 - [client-photography-review.json](client-photography-review.json)
 - [cloudways-deployment.md](cloudways-deployment.md)
+- [cloudways-redirect-rules.json](cloudways-redirect-rules.json)
 - [cloudways-review-check.json](cloudways-review-check.json)
 - [commercial-gutters-client-copy-2026-11-01.json](commercial-gutters-client-copy-2026-11-01.json)
 - [commercial-replacement-types-client-copy-2026-11-01.json](commercial-replacement-types-client-copy-2026-11-01.json)

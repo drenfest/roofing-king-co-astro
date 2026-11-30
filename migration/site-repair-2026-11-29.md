@@ -34,4 +34,8 @@ The November 23 forwarded vendor thread supersedes an earlier January 7 date: PS
 
 ## Release evidence
 
-Implementation and source review are complete locally. GitHub owns the full verification/deployment gate. A successful push alone does not establish a live release, and successful Google validation requests do not establish indexing. Follow the exact committed release through `npm run go-live` and record terminal deployment/Google validation outcomes separately.
+Release e546a438 completed GitHub verification, Cloudways deployment and the public revision check. Google's fresh live inspection of Woodsman Select then reported `URL is available to Google`, `Page can be indexed`, and valid breadcrumbs without the former Product error. Both the Product snippet validation and the restarted noindex validation show `Validation Started` on November 29. These requests do not establish indexing or completed report validation.
+
+Post-release diagnostics found that the hosting stack served static alias fallbacks without applying Apache redirects. The 25 application Web Rules recorded in cloudways-redirect-rules.json were configured through the signed-in Cloudways interface for application 6519803. A bounded live check passed all 90 redirect cases covering 44 aliases, both slash forms, encoded/repeated query parameters and the gallery anchor, plus eight retired/unknown URL cases that remain 404. Only `/home.htm` and `/Home.htm` require one exact HTTPS slash-normalization hop before their canonical 301; all other tested forms redirect directly. The deployed quote dialog exposes the existing Calendly and confirmed phone links without preview fields.
+
+The recorded rule matrix and future live smoke guard are a separate follow-up source change. GitHub owns their complete release gate. A successful push alone does not establish a live release; follow the exact committed revision through `npm run go-live` and confirm its public marker.

@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import {load} from 'cheerio';
 import {assertContactActions} from './contact-checks.mjs';
+import {checkCloudwaysRedirects} from './cloudways-redirects.mjs';
 const base='https://roofkingco.com';
 const expected=process.env.REVIEW_EXPECTED_COMMIT||process.env.GITHUB_SHA;
 const query=expected?`?release=${expected}`:'';
@@ -50,6 +51,7 @@ const assets=[stylesheet,home('script[type=module][src]').first().attr('src'),ho
 for(const asset of [...new Set(assets)])await get(asset);
 const review=await(await get('/service-page-review.html')).text();assert.doesNotMatch(review,/noindex/i);
 const missing=await fetch(base+'/this-page-does-not-exist-review-check/'+query,{signal:AbortSignal.timeout(30000)});assert.equal(missing.status,404);
+const redirectsChecked=await checkCloudwaysRedirects(expected);
 const hud=await get('/hud/');
 assert.match(hud.headers.get('x-robots-tag')||'',/noindex/i,'The authenticated tool must retain its server-side noindex header');
 assert.match(hud.headers.get('cache-control')||'',/no-store/,'HUD must bypass public caches');
@@ -60,4 +62,4 @@ for(const privatePath of ['/hud/access.php','/hud/assets.json','/hud/data.json',
  const denied=await fetch(base+privatePath,{cache:'no-store',signal:AbortSignal.timeout(30000)});
  assert.ok([403,404].includes(denied.status),privatePath+' must not be publicly accessible');
 }
-console.log(`Live commit ${release.commit}: all ${checked} canonical pages match the verified build; sitemap, schema, components, assets, HUD protections and 404 behavior passed.`);
+console.log(`Live commit ${release.commit}: all ${checked} canonical pages match the verified build; ${redirectsChecked} exact permanent redirects, sitemap, schema, components, assets, HUD protections and 404 behavior passed.`);

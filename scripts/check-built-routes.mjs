@@ -1,5 +1,7 @@
 import fs from 'node:fs/promises';
 import * as cheerio from 'cheerio';
+import {assertCloudwaysRedirectRules} from './cloudways-redirects.mjs';
+await assertCloudwaysRedirectRules();
 const {routes}=JSON.parse(await fs.readFile('migration/route-manifest.json','utf8'));
 const failures=[];const missingAssets=new Set();const brokenLinks=new Set();
 const paths=new Set(routes.map(r=>r.path));
