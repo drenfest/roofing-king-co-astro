@@ -315,8 +315,8 @@
       "id": "archive-05",
       "status": 301,
       "keepOriginalQueryString": true,
-      "source": "^/blog/t[.]oh-roof-repair/?$",
-      "destination": "https://www.roofkingco.com/blog/roof-repair/how-to-know-if-you-need-a-roof-repair-or-roof-replacement/",
+      "source": "^/blog/t[.]oh-(r)oo(f)-repair/?$",
+      "destination": "https://www.roofkingco.com/blog/roof-repair/how-to-know-i$2-you-need-a-roof-repair-o$1-roof-replacement/",
       "condition": null,
       "aliases": [
         "/blog/t.oh-roof-repair/"
