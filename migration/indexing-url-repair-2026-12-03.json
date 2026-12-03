@@ -1,0 +1,261 @@
+{
+  "reviewedAt": "2026-12-03",
+  "sourceReport": {
+    "filename": "https___www.roofkingco.com_-Coverage-Drilldown-2026-12-03.zip",
+    "property": "https://www.roofkingco.com/",
+    "issue": "Excluded by noindex tag"
+  },
+  "liveAudit": {
+    "checkedAt": "2026-12-03T14:08:38.523Z",
+    "reportedUrls": 257,
+    "currentNoindexTagsOrHeaders": 0,
+    "resolvingTo200": 229,
+    "returning404": 28
+  },
+  "policy": "Recover exact historical paths only where preserved article-body membership, an identical current collection, or the same protected archive base establishes a relevant replacement. Preserve the remaining 404s; do not invent content or redirect unrelated URLs.",
+  "redirects": [
+    {
+      "from": "/blog/t.oh-roof-repair/",
+      "to": "/blog/roof-repair/how-to-know-if-you-need-a-roof-repair-or-roof-replacement/",
+      "reason": "original_single_article",
+      "sourcePostIds": [
+        120
+      ]
+    },
+    {
+      "from": "/blog/t.roofing-contractors/",
+      "to": "/blog/roofing/the-5-step-roofing-process/",
+      "reason": "original_single_article",
+      "sourcePostIds": [
+        118
+      ]
+    },
+    {
+      "from": "/blog/t.oh-roofer/2/oh-roofer-749590999/",
+      "to": "/category/gaf-roofing/",
+      "reason": "identical_collection_membership",
+      "sourcePostIds": [
+        119
+      ]
+    },
+    {
+      "from": "/blog/t.gaf-roofing-options/2/gaf-roofing-options-749590999/",
+      "to": "/category/gaf-roofing/",
+      "reason": "identical_collection_membership",
+      "sourcePostIds": [
+        119
+      ]
+    },
+    {
+      "from": "/blog/t.oh-roofer/",
+      "to": "/category/gaf-roofing/",
+      "reason": "identical_collection_membership",
+      "sourcePostIds": [
+        119
+      ]
+    },
+    {
+      "from": "/blog/t.gaf-roofing/",
+      "to": "/category/gaf-roofing/",
+      "reason": "identical_collection_membership",
+      "sourcePostIds": [
+        119
+      ]
+    },
+    {
+      "from": "/blog/t.gaf-roofing-options/",
+      "to": "/category/gaf-roofing/",
+      "reason": "identical_collection_membership",
+      "sourcePostIds": [
+        119
+      ]
+    },
+    {
+      "from": "/blog/t.roofing-process/2/roofing-process-749678999/",
+      "to": "/blog/roofing/the-5-step-roofing-process/",
+      "reason": "original_single_article",
+      "sourcePostIds": [
+        118
+      ]
+    },
+    {
+      "from": "/blog/t.roofing-process/",
+      "to": "/blog/roofing/the-5-step-roofing-process/",
+      "reason": "original_single_article",
+      "sourcePostIds": [
+        118
+      ]
+    },
+    {
+      "from": "/blog/t.roofing-company/",
+      "to": "/blog/roofing/the-5-step-roofing-process/",
+      "reason": "original_single_article",
+      "sourcePostIds": [
+        118
+      ]
+    },
+    {
+      "from": "/blog/d.2606/7/739377999/",
+      "to": "/tag/dublin-oh/",
+      "reason": "identical_current_collection_membership",
+      "sourcePostIds": [
+        131,
+        132,
+        133,
+        134,
+        130
+      ]
+    },
+    {
+      "from": "/blog/d.2606/6/739377999/",
+      "to": "/tag/dublin-oh/",
+      "reason": "identical_current_collection_membership",
+      "sourcePostIds": [
+        131,
+        132,
+        133,
+        134,
+        130
+      ]
+    },
+    {
+      "from": "/blog/t.roofing/2/roofing-739377999/",
+      "to": "/blog/roofing/best-roofing-contractors-dublin-oh-what-homeowners-should-know-before-hiring-a/",
+      "reason": "original_single_article",
+      "sourcePostIds": [
+        130
+      ]
+    },
+    {
+      "from": "/blog/t.signs-you-need-roof-repair-dublin-oh/2/signs-you-need-roof-repair-dublin-oh-739375999/",
+      "to": "/blog/roof-repair/signs-you-need-roof-repair-in-dublin-oh/",
+      "reason": "original_single_article",
+      "sourcePostIds": [
+        131
+      ]
+    },
+    {
+      "from": "/blog/d.2606/4/739377999/",
+      "to": "/tag/dublin-oh/",
+      "reason": "identical_current_collection_membership",
+      "sourcePostIds": [
+        131,
+        132,
+        133,
+        134,
+        130
+      ]
+    },
+    {
+      "from": "/blog/d.2606/3/739377999/",
+      "to": "/tag/dublin-oh/",
+      "reason": "identical_current_collection_membership",
+      "sourcePostIds": [
+        131,
+        132,
+        133,
+        134,
+        130
+      ]
+    },
+    {
+      "from": "/blog/a.roof-king-restoration/2/9cb66b4c-4b58-4676-838a-9910d04a5010-739377999/",
+      "to": "/blog/a.roof-king-restoration/",
+      "reason": "same_registered_archive_base",
+      "sourcePostIds": [
+        131,
+        132,
+        130
+      ]
+    },
+    {
+      "from": "/blog/t.how-much-does-roofing-cost-dublin-oh/2/how-much-does-roofing-cost-dublin-oh-739375998/",
+      "to": "/blog/roof-repair/how-much-does-roof-repair-cost-in-dublin-oh/",
+      "reason": "original_single_article",
+      "sourcePostIds": [
+        132
+      ]
+    },
+    {
+      "from": "/blog/c.roofing-contractor-dublin-oh/2/roofing-contractor-dublin-oh-739377999/",
+      "to": "/blog/c.roofing-contractor-dublin-oh/",
+      "reason": "same_registered_archive_base",
+      "sourcePostIds": []
+    },
+    {
+      "from": "/blog/t.signs-you-need-roof-repair-dublin-oh/",
+      "to": "/blog/roof-repair/signs-you-need-roof-repair-in-dublin-oh/",
+      "reason": "original_single_article",
+      "sourcePostIds": [
+        131
+      ]
+    },
+    {
+      "from": "/blog/t.how-much-does-roofing-cost-dublin-oh/",
+      "to": "/blog/roof-repair/how-much-does-roof-repair-cost-in-dublin-oh/",
+      "reason": "original_single_article",
+      "sourcePostIds": [
+        132
+      ]
+    },
+    {
+      "from": "/blog/t.roofing/",
+      "to": "/blog/roofing/best-roofing-contractors-dublin-oh-what-homeowners-should-know-before-hiring-a/",
+      "reason": "original_single_article",
+      "sourcePostIds": [
+        130
+      ]
+    },
+    {
+      "from": "/blog/t.hail-damage/2/hail-damage-749082999/",
+      "to": "/blog/roofing/storm-ready-roofing-protecting-your-home-from-fall-winter-storms/",
+      "reason": "original_single_article",
+      "sourcePostIds": [
+        125
+      ]
+    },
+    {
+      "from": "/blog/t.hail-damage/",
+      "to": "/blog/roofing/storm-ready-roofing-protecting-your-home-from-fall-winter-storms/",
+      "reason": "original_single_article",
+      "sourcePostIds": [
+        125
+      ]
+    }
+  ],
+  "retained404s": [
+    {
+      "path": "/blog/t.roofing-company-new-albany-oh/",
+      "reason": "unmatched"
+    },
+    {
+      "path": "/blog/t.new-albany/",
+      "reason": "unmatched"
+    },
+    {
+      "path": "/blog/t.roof-replacement-columbus-oh/",
+      "reason": "unmatched"
+    },
+    {
+      "path": "/columbus-ppc-company/",
+      "reason": "deliberately_removed"
+    }
+  ],
+  "authorArchive": {
+    "path": "/blog/a.roof-king-restoration/",
+    "source": "migration/sources/wordpress-content.json",
+    "evidence": "Article-body author links only, excluding the global sidebar",
+    "postIds": [
+      130,
+      131,
+      132
+    ],
+    "entriesBefore": 20,
+    "entriesAfter": 3
+  },
+  "unchangedCategoryArchive": {
+    "path": "/blog/c.roofing-contractor-dublin-oh/",
+    "reason": "Preserved captures do not establish precise historical category membership; retain its existing body."
+  },
+  "deployment": "Application Web Rules must be applied separately before publishing the registry. The release workflow verifies canonical pages and every redirect; this source record is not a claim that publication has completed."
+}

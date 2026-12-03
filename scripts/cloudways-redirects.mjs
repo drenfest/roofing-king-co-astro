@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 
 const readJson=async name=>JSON.parse(await fs.readFile(new URL('../'+name,import.meta.url),'utf8'));
-const retiredPaths=['/careers/detail/?id=797493938474503497','/careers/detail/?id=797493938481688846','/careers/detail/?id=797493938344767503','/offers/new-year-specials/','/Employment-Form','/v2/track'];
+const retiredPaths=['/careers/detail/?id=797493938474503497','/careers/detail/?id=797493938481688846','/careers/detail/?id=797493938344767503','/offers/new-year-specials/','/Employment-Form','/v2/track',"/blog/t.roofing-company-new-albany-oh/","/blog/t.new-albany/","/blog/t.roof-replacement-columbus-oh/","/columbus-ppc-company/"];
 
 function evaluate(rules,input,origin){
  const request=new URL(input,origin);
@@ -61,6 +61,7 @@ export async function assertCloudwaysRedirectRules(){
  const negatives=new Set([...retiredPaths,'/HOME/','/project-gallery/1257955/','/project-gallery/roofing-columbus-oh-village-dr-1257959/','/blog/pX250115000/'+slugA+'/','/blog/p.250115001/'+slugA+'/','/blog/p.250115000/'+slugB+'/']);
  const dublinSlug='roofing-contractors-dublin-oh-what-homeowners-should-know-before-hiring-a';
  for(const candidate of ['/blog/'+dublinSlug+'/','/blog/p.260622001/best-'+dublinSlug+'/','/blog/p.260622000/best-best-'+dublinSlug+'/'])negatives.add(candidate);
+ for(const candidate of ["/blog/d.2606/8/739377999/","/blog/d.2607/4/739377999/","/blog/t.gaf-roofing-options/3/gaf-roofing-options-749590999/","/blog/t.gaf-roofing-options/2/gaf-roofing-options-000000000/","/blog/t.roofing-process/2/gaf-roofing-options-749678999/"])negatives.add(candidate);
  for(const route of manifest.routes)if(!aliases.has(route.path))negatives.add(route.path);
  for(const alias of Object.keys(redirects))for(const candidate of ['/x'+alias,alias+'extra/',alias.slice(0,-1)+'-extra/',alias.replaceAll('.','X'),alias.toUpperCase()])if(!aliases.has(candidate))negatives.add(candidate);
  for(const input of negatives){

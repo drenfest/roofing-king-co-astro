@@ -10,7 +10,8 @@ const pages=await Promise.all(original.map(async route=>{const raw=await fs.read
 const articles=pages.filter(p=>p.data.category==='Article');
 const slug=href=>href.split('/').filter(Boolean).at(-1);
 const grouped=new Map();for(const page of articles){const key=slug(page.route.path);grouped.set(key,[...(grouped.get(key)||[]),page]);}
-const aliases={},posts=[],newRoutes=[];const targets=new Set();
+// Preserve reviewed collection/date/author aliases as well as article aliases.
+const aliases=Object.fromEntries(Object.entries(redirects).filter(([from])=>from.startsWith('/blog/'))),posts=[],newRoutes=[];const targets=new Set();
 for(const [key,variants]of grouped){
  const preferred=variants.find(p=>!p.route.path.includes('/p.'))||variants[0];
  const record=source.find(p=>slug(new URL(p.sourceUrl||p.url).pathname)===key);

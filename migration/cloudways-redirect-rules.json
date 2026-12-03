@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "reviewedAt": "2026-11-29",
+  "reviewedAt": "2026-12-03",
   "applicationId": 6519803,
   "serverId": 1269393,
   "canonicalOrigin": "https://www.roofkingco.com",
   "sourceRegistry": "migration/route-redirects.json",
   "ruleLimit": 25,
-  "aliasCount": 44,
+  "aliasCount": 68,
   "policy": "Apply these exact case-sensitive Source expressions as Cloudways application Web Rules, Permanent301, keeping the original query string, with no attached condition. The registry remains the destination authority. Preserve static Astro fallbacks for previews and Apache rules for compatible hosts; neither proves an HTTP redirect on the current Nginx stack.",
   "evidence": [
     "The deployed Nginx application served existing Apache redirects as HTTP200 meta-refresh fallbacks on November29.",
@@ -16,7 +16,9 @@
     "The gallery fragment redirect was verified live with destination https://www.roofkingco.com/$is_args$args#projects and Keep Original Query False: the explicit variables retain the original query before #projects. Automatic query appending placed it inside the fragment and must not be used for this rule.",
     "The editor rejected the literal repair-versus-replacement slug in both Source and Destination. Its reviewed Source spells the identical literal matches with i[f] and o[r], captures the complete original slug, and uses that capture in the canonical destination. The alternate expression was accepted by the editor; exact-target source fixtures remain required.",
     "The Cloudways save API limits each Source to 200 characters. The three Dublin aliases share an exact factored Source prefix and one captured slug, preserving their sole canonical destination within that limit.",
-    "All25 application Web Rules were saved successfully in Cloudways. Fresh HTTP checks confirmed that only /home.htm and /Home.htm without a final slash receive one preliminary HTTPS301 to the identical path plus slash with the query intact, followed by the canonical301. Their slash forms and the other tested Home aliases redirect directly. The live guard permits only those two exact normalization paths."
+    "All25 application Web Rules were saved successfully in Cloudways. Fresh HTTP checks confirmed that only /home.htm and /Home.htm without a final slash receive one preliminary HTTPS301 to the identical path plus slash with the query intact, followed by the canonical301. Their slash forms and the other tested Home aliases redirect directly. The live guard permits only those two exact normalization paths.",
+    "December3 offline extension adds only24 source-backed aliases from legacy-404-redirect-proposals.json. Four unsupported paths remain outside every rule. Exact observed cursor IDs/page numbers are allowlisted; no arbitrary tag/archive catch-all is introduced.",
+    "Legacy hail-damage taxonomy aliases target the Storm-Ready article from source post125, preserving old membership rather than matching the different current hail-damage tag by name."
   ],
   "rules": [
     {
@@ -35,13 +37,15 @@
       "id": "legacy-02",
       "status": 301,
       "keepOriginalQueryString": true,
-      "source": "^/blog/(?:best-|p[.]260622000/(?:best-)?)(roofing-contractors-dublin-oh-what-homeowners-should-know-before-hiring-a)/?$",
-      "destination": "https://www.roofkingco.com/blog/roofing/best-$1/",
+      "source": "^/blog/(?:(?:best-|p[.]260622000/(?:best-)?)(roofing-contractors-dublin-oh-what-homeowners-should-know-before-hiring-a)|t[.]roofing(?:/2/roofing-739377999)?)/?$",
+      "destination": "https://www.roofkingco.com/blog/roofing/best-roofing-contractors-dublin-oh-what-homeowners-should-know-before-hiring-a/",
       "condition": null,
       "aliases": [
         "/blog/best-roofing-contractors-dublin-oh-what-homeowners-should-know-before-hiring-a/",
         "/blog/p.260622000/best-roofing-contractors-dublin-oh-what-homeowners-should-know-before-hiring-a/",
-        "/blog/p.260622000/roofing-contractors-dublin-oh-what-homeowners-should-know-before-hiring-a/"
+        "/blog/p.260622000/roofing-contractors-dublin-oh-what-homeowners-should-know-before-hiring-a/",
+        "/blog/t.roofing/2/roofing-739377999/",
+        "/blog/t.roofing/"
       ],
       "retainIncomingQuery": true
     },
@@ -49,12 +53,13 @@
       "id": "legacy-03",
       "status": 301,
       "keepOriginalQueryString": true,
-      "source": "^/(?:blog/columbus-roofs-face-wind-gusts-over-40-mph-during-fall-stormsenough-to-lift|blog/p[.]251029000/columbus-roofs-face-wind-gusts-over-40-mph-during-fall-stormsenough-to-lift)/?$",
-      "destination": "https://www.roofkingco.com/blog/roofing/columbus-roofs-face-wind-gusts-over-40-mph-during-fall-stormsenough-to-lift/",
+      "source": "^/blog/(?:(?:p[.]251029000/)?(columbus-roofs-face-wind-gusts-over-40-mph-during-fall-stormsenough-to-lift)|p[.]250321000/(the-5-step-roofing-process))/?$",
+      "destination": "https://www.roofkingco.com/blog/roofing/$1$2/",
       "condition": null,
       "aliases": [
         "/blog/columbus-roofs-face-wind-gusts-over-40-mph-during-fall-stormsenough-to-lift/",
-        "/blog/p.251029000/columbus-roofs-face-wind-gusts-over-40-mph-during-fall-stormsenough-to-lift/"
+        "/blog/p.251029000/columbus-roofs-face-wind-gusts-over-40-mph-during-fall-stormsenough-to-lift/",
+        "/blog/p.250321000/the-5-step-roofing-process/"
       ],
       "retainIncomingQuery": true
     },
@@ -62,12 +67,14 @@
       "id": "legacy-04",
       "status": 301,
       "keepOriginalQueryString": true,
-      "source": "^/(?:blog/from-hail-to-high-winds-how-to-spot-hidden-roof-damage-after-ohios-late-summer|blog/p[.]251008000/from-hail-to-high-winds-how-to-spot-hidden-roof-damage-after-ohios-late-summer)/?$",
-      "destination": "https://www.roofkingco.com/blog/roofing/from-hail-to-high-winds-how-to-spot-hidden-roof-damage-after-ohios-late-summer/",
+      "source": "^/blog/(?:(?:p[.]251008000/)?(from-hail-to-high-winds-how-to-spot-hidden-roof-damage-after-ohios-late-summer)|(?:p[.]250610000/)?(how-to-spot-roof-damage-this-storm-season))/?$",
+      "destination": "https://www.roofkingco.com/blog/roofing/$1$2/",
       "condition": null,
       "aliases": [
         "/blog/from-hail-to-high-winds-how-to-spot-hidden-roof-damage-after-ohios-late-summer/",
-        "/blog/p.251008000/from-hail-to-high-winds-how-to-spot-hidden-roof-damage-after-ohios-late-summer/"
+        "/blog/p.251008000/from-hail-to-high-winds-how-to-spot-hidden-roof-damage-after-ohios-late-summer/",
+        "/blog/p.250610000/how-to-spot-roof-damage-this-storm-season/",
+        "/blog/how-to-spot-roof-damage-this-storm-season/"
       ],
       "retainIncomingQuery": true
     },
@@ -75,23 +82,12 @@
       "id": "legacy-05",
       "status": 301,
       "keepOriginalQueryString": true,
-      "source": "^/(?:blog/how-long-does-a-roof-last-in-dublin-oh|blog/p[.]260624002/how-long-does-a-roof-last-in-dublin-oh)/?$",
-      "destination": "https://www.roofkingco.com/blog/roof-replacement/how-long-does-a-roof-last-in-dublin-oh/",
+      "source": "^/blog/(?:(?:p[.]260624002/)?(how-long-does-a-roof-last-in-dublin-oh)|(?:p[.]260624003/)?(how-much-does-a-roof-replacement-cost-in-dublin-oh))/?$",
+      "destination": "https://www.roofkingco.com/blog/roof-replacement/$1$2/",
       "condition": null,
       "aliases": [
         "/blog/how-long-does-a-roof-last-in-dublin-oh/",
-        "/blog/p.260624002/how-long-does-a-roof-last-in-dublin-oh/"
-      ],
-      "retainIncomingQuery": true
-    },
-    {
-      "id": "legacy-06",
-      "status": 301,
-      "keepOriginalQueryString": true,
-      "source": "^/(?:blog/how-much-does-a-roof-replacement-cost-in-dublin-oh|blog/p[.]260624003/how-much-does-a-roof-replacement-cost-in-dublin-oh)/?$",
-      "destination": "https://www.roofkingco.com/blog/roof-replacement/how-much-does-a-roof-replacement-cost-in-dublin-oh/",
-      "condition": null,
-      "aliases": [
+        "/blog/p.260624002/how-long-does-a-roof-last-in-dublin-oh/",
         "/blog/how-much-does-a-roof-replacement-cost-in-dublin-oh/",
         "/blog/p.260624003/how-much-does-a-roof-replacement-cost-in-dublin-oh/"
       ],
@@ -101,12 +97,14 @@
       "id": "legacy-07",
       "status": 301,
       "keepOriginalQueryString": true,
-      "source": "^/(?:blog/how-much-does-roof-repair-cost-in-dublin-oh|blog/p[.]260624001/how-much-does-roof-repair-cost-in-dublin-oh)/?$",
-      "destination": "https://www.roofkingco.com/blog/roof-repair/how-much-does-roof-repair-cost-in-dublin-oh/",
+      "source": "^/blog/(?:(?:p[.]260624001/)?(how-much-does-roof-repair-cost-in-dublin-oh)|(?:p[.]250520000/)?(how-to-know-i[f]-you-need-a-roof-repair-o[r]-roof-replacement))/?$",
+      "destination": "https://www.roofkingco.com/blog/roof-repair/$1$2/",
       "condition": null,
       "aliases": [
         "/blog/how-much-does-roof-repair-cost-in-dublin-oh/",
-        "/blog/p.260624001/how-much-does-roof-repair-cost-in-dublin-oh/"
+        "/blog/p.260624001/how-much-does-roof-repair-cost-in-dublin-oh/",
+        "/blog/p.250520000/how-to-know-if-you-need-a-roof-repair-or-roof-replacement/",
+        "/blog/how-to-know-if-you-need-a-roof-repair-or-roof-replacement/"
       ],
       "retainIncomingQuery": true
     },
@@ -127,23 +125,13 @@
       "id": "legacy-09",
       "status": 301,
       "keepOriginalQueryString": true,
-      "source": "^/(?:blog/p[.]250115002/the-importance-of-gutters-for-your-columbus-home)/?$",
-      "destination": "https://www.roofkingco.com/blog/gutters/the-importance-of-gutters-for-your-columbus-home/",
+      "source": "^/blog/(?:p[.]250115002/(the-importance-of-gutters-for-your-columbus-home)|(?:p[.]250809000/)?(why-gutter-guard-installation-in-columbus-oh-is-a-good-idea))/?$",
+      "destination": "https://www.roofkingco.com/blog/gutters/$1$2/",
       "condition": null,
       "aliases": [
-        "/blog/p.250115002/the-importance-of-gutters-for-your-columbus-home/"
-      ],
-      "retainIncomingQuery": true
-    },
-    {
-      "id": "legacy-10",
-      "status": 301,
-      "keepOriginalQueryString": true,
-      "source": "^/(?:blog/p[.]250321000/the-5-step-roofing-process)/?$",
-      "destination": "https://www.roofkingco.com/blog/roofing/the-5-step-roofing-process/",
-      "condition": null,
-      "aliases": [
-        "/blog/p.250321000/the-5-step-roofing-process/"
+        "/blog/p.250115002/the-importance-of-gutters-for-your-columbus-home/",
+        "/blog/p.250809000/why-gutter-guard-installation-in-columbus-oh-is-a-good-idea/",
+        "/blog/why-gutter-guard-installation-in-columbus-oh-is-a-good-idea/"
       ],
       "retainIncomingQuery": true
     },
@@ -160,53 +148,15 @@
       "retainIncomingQuery": true
     },
     {
-      "id": "legacy-12",
-      "status": 301,
-      "keepOriginalQueryString": true,
-      "source": "^/blog/(?:p[.]250520000/)?(how-to-know-i[f]-you-need-a-roof-repair-o[r]-roof-replacement)/?$",
-      "destination": "https://www.roofkingco.com/blog/roof-repair/$1/",
-      "condition": null,
-      "aliases": [
-        "/blog/p.250520000/how-to-know-if-you-need-a-roof-repair-or-roof-replacement/",
-        "/blog/how-to-know-if-you-need-a-roof-repair-or-roof-replacement/"
-      ],
-      "retainIncomingQuery": true
-    },
-    {
-      "id": "legacy-13",
-      "status": 301,
-      "keepOriginalQueryString": true,
-      "source": "^/(?:blog/p[.]250610000/how-to-spot-roof-damage-this-storm-season|blog/how-to-spot-roof-damage-this-storm-season)/?$",
-      "destination": "https://www.roofkingco.com/blog/roofing/how-to-spot-roof-damage-this-storm-season/",
-      "condition": null,
-      "aliases": [
-        "/blog/p.250610000/how-to-spot-roof-damage-this-storm-season/",
-        "/blog/how-to-spot-roof-damage-this-storm-season/"
-      ],
-      "retainIncomingQuery": true
-    },
-    {
       "id": "legacy-14",
       "status": 301,
       "keepOriginalQueryString": true,
-      "source": "^/(?:blog/p[.]250702000/post-storm-roof-inspection-checklist-what-to-do-before-calling-insurance)/?$",
-      "destination": "https://www.roofkingco.com/blog/roofing/post-storm-roof-inspection-checklist-what-to-do-before-calling-insurance/",
+      "source": "^/blog/(?:p[.]250702000/(post-storm-roof-inspection-checklist-what-to-do-before-calling-insurance)|p[.]250917000/(storm-ready-roofing-protecting-your-home-from-fall-winter-storms))/?$",
+      "destination": "https://www.roofkingco.com/blog/roofing/$1$2/",
       "condition": null,
       "aliases": [
-        "/blog/p.250702000/post-storm-roof-inspection-checklist-what-to-do-before-calling-insurance/"
-      ],
-      "retainIncomingQuery": true
-    },
-    {
-      "id": "legacy-15",
-      "status": 301,
-      "keepOriginalQueryString": true,
-      "source": "^/(?:blog/p[.]250809000/why-gutter-guard-installation-in-columbus-oh-is-a-good-idea|blog/why-gutter-guard-installation-in-columbus-oh-is-a-good-idea)/?$",
-      "destination": "https://www.roofkingco.com/blog/gutters/why-gutter-guard-installation-in-columbus-oh-is-a-good-idea/",
-      "condition": null,
-      "aliases": [
-        "/blog/p.250809000/why-gutter-guard-installation-in-columbus-oh-is-a-good-idea/",
-        "/blog/why-gutter-guard-installation-in-columbus-oh-is-a-good-idea/"
+        "/blog/p.250702000/post-storm-roof-inspection-checklist-what-to-do-before-calling-insurance/",
+        "/blog/p.250917000/storm-ready-roofing-protecting-your-home-from-fall-winter-storms/"
       ],
       "retainIncomingQuery": true
     },
@@ -220,18 +170,6 @@
       "aliases": [
         "/blog/p.250901000/why-nows-the-time-to-schedule-christmas-light-installation/",
         "/blog/why-nows-the-time-to-schedule-christmas-light-installation/"
-      ],
-      "retainIncomingQuery": true
-    },
-    {
-      "id": "legacy-17",
-      "status": 301,
-      "keepOriginalQueryString": true,
-      "source": "^/(?:blog/p[.]250917000/storm-ready-roofing-protecting-your-home-from-fall-winter-storms)/?$",
-      "destination": "https://www.roofkingco.com/blog/roofing/storm-ready-roofing-protecting-your-home-from-fall-winter-storms/",
-      "condition": null,
-      "aliases": [
-        "/blog/p.250917000/storm-ready-roofing-protecting-your-home-from-fall-winter-storms/"
       ],
       "retainIncomingQuery": true
     },
@@ -265,12 +203,14 @@
       "id": "legacy-20",
       "status": 301,
       "keepOriginalQueryString": true,
-      "source": "^/(?:blog/p[.]260624000/signs-you-need-roof-repair-in-dublin-oh|blog/signs-you-need-roof-repair-in-dublin-oh)/?$",
+      "source": "^/blog/(?:(?:p[.]260624000/)?signs-you-need-roof-repair-in-dublin-oh|t[.]signs-you-need-roof-repair-dublin-oh(?:/2/signs-you-need-roof-repair-dublin-oh-739375999)?)/?$",
       "destination": "https://www.roofkingco.com/blog/roof-repair/signs-you-need-roof-repair-in-dublin-oh/",
       "condition": null,
       "aliases": [
         "/blog/p.260624000/signs-you-need-roof-repair-in-dublin-oh/",
-        "/blog/signs-you-need-roof-repair-in-dublin-oh/"
+        "/blog/signs-you-need-roof-repair-in-dublin-oh/",
+        "/blog/t.signs-you-need-roof-repair-dublin-oh/2/signs-you-need-roof-repair-dublin-oh-739375999/",
+        "/blog/t.signs-you-need-roof-repair-dublin-oh/"
       ],
       "retainIncomingQuery": true
     },
@@ -305,23 +245,12 @@
       "id": "legacy-23",
       "status": 301,
       "keepOriginalQueryString": true,
-      "source": "^/(?:project-gallery/1257954|project-gallery/roofing-columbus-oh-edenburgh-dr-s-1257954)/?$",
-      "destination": "https://www.roofkingco.com/past-projects/project/1706301/",
+      "source": "^/project-gallery/(?:(?:roofing-columbus-oh-edenburgh-dr-s-)?(1)257954|roofing-columbus-oh-village-dr-12(5)7958)/?$",
+      "destination": "https://www.roofkingco.com/past-projects/project/170630$1$2/",
       "condition": null,
       "aliases": [
         "/project-gallery/1257954/",
-        "/project-gallery/roofing-columbus-oh-edenburgh-dr-s-1257954/"
-      ],
-      "retainIncomingQuery": true
-    },
-    {
-      "id": "legacy-24",
-      "status": 301,
-      "keepOriginalQueryString": true,
-      "source": "^/(?:project-gallery/roofing-columbus-oh-village-dr-1257958)/?$",
-      "destination": "https://www.roofkingco.com/past-projects/project/1706305/",
-      "condition": null,
-      "aliases": [
+        "/project-gallery/roofing-columbus-oh-edenburgh-dr-s-1257954/",
         "/project-gallery/roofing-columbus-oh-village-dr-1257958/"
       ],
       "retainIncomingQuery": true
@@ -335,6 +264,103 @@
       "condition": null,
       "aliases": [
         "/project-gallery/roofing-london-ohio-thames-ct-1257967/www.roofkingco.com/roofing/"
+      ],
+      "retainIncomingQuery": true
+    },
+    {
+      "id": "archive-01",
+      "status": 301,
+      "keepOriginalQueryString": true,
+      "source": "^/blog/t[.](?:oh-roofer(?:/2/oh-roofer-749590999)?|gaf-roofing(?:-options(?:/2/gaf-roofing-options-749590999)?)?)/?$",
+      "destination": "https://www.roofkingco.com/category/gaf-roofing/",
+      "condition": null,
+      "aliases": [
+        "/blog/t.oh-roofer/2/oh-roofer-749590999/",
+        "/blog/t.gaf-roofing-options/2/gaf-roofing-options-749590999/",
+        "/blog/t.oh-roofer/",
+        "/blog/t.gaf-roofing/",
+        "/blog/t.gaf-roofing-options/"
+      ],
+      "retainIncomingQuery": true
+    },
+    {
+      "id": "archive-02",
+      "status": 301,
+      "keepOriginalQueryString": true,
+      "source": "^/blog/d[.]2606/[3467]/739377999/?$",
+      "destination": "https://www.roofkingco.com/tag/dublin-oh/",
+      "condition": null,
+      "aliases": [
+        "/blog/d.2606/7/739377999/",
+        "/blog/d.2606/6/739377999/",
+        "/blog/d.2606/4/739377999/",
+        "/blog/d.2606/3/739377999/"
+      ],
+      "retainIncomingQuery": true
+    },
+    {
+      "id": "archive-03",
+      "status": 301,
+      "keepOriginalQueryString": true,
+      "source": "^/blog/(?:(a[.]roof-king-restoration)/2/9cb66b4c-4b58-4676-838a-9910d04a5010-739377999|(c[.]roofing-contractor-dublin-oh)/2/roofing-contractor-dublin-oh-739377999)/?$",
+      "destination": "https://www.roofkingco.com/blog/$1$2/",
+      "condition": null,
+      "aliases": [
+        "/blog/a.roof-king-restoration/2/9cb66b4c-4b58-4676-838a-9910d04a5010-739377999/",
+        "/blog/c.roofing-contractor-dublin-oh/2/roofing-contractor-dublin-oh-739377999/"
+      ],
+      "retainIncomingQuery": true
+    },
+    {
+      "id": "archive-05",
+      "status": 301,
+      "keepOriginalQueryString": true,
+      "source": "^/blog/t[.]oh-roof-repair/?$",
+      "destination": "https://www.roofkingco.com/blog/roof-repair/how-to-know-if-you-need-a-roof-repair-or-roof-replacement/",
+      "condition": null,
+      "aliases": [
+        "/blog/t.oh-roof-repair/"
+      ],
+      "retainIncomingQuery": true
+    },
+    {
+      "id": "archive-06",
+      "status": 301,
+      "keepOriginalQueryString": true,
+      "source": "^/blog/t[.]roofing-(?:contractors|company|process(?:/2/roofing-process-749678999)?)/?$",
+      "destination": "https://www.roofkingco.com/blog/roofing/the-5-step-roofing-process/",
+      "condition": null,
+      "aliases": [
+        "/blog/t.roofing-contractors/",
+        "/blog/t.roofing-process/2/roofing-process-749678999/",
+        "/blog/t.roofing-process/",
+        "/blog/t.roofing-company/"
+      ],
+      "retainIncomingQuery": true
+    },
+    {
+      "id": "archive-07",
+      "status": 301,
+      "keepOriginalQueryString": true,
+      "source": "^/blog/t[.]how-much-does-roofing-cost-dublin-oh(?:/2/how-much-does-roofing-cost-dublin-oh-739375998)?/?$",
+      "destination": "https://www.roofkingco.com/blog/roof-repair/how-much-does-roof-repair-cost-in-dublin-oh/",
+      "condition": null,
+      "aliases": [
+        "/blog/t.how-much-does-roofing-cost-dublin-oh/2/how-much-does-roofing-cost-dublin-oh-739375998/",
+        "/blog/t.how-much-does-roofing-cost-dublin-oh/"
+      ],
+      "retainIncomingQuery": true
+    },
+    {
+      "id": "archive-08",
+      "status": 301,
+      "keepOriginalQueryString": true,
+      "source": "^/blog/t[.]hail-damage(?:/2/hail-damage-749082999)?/?$",
+      "destination": "https://www.roofkingco.com/blog/roofing/storm-ready-roofing-protecting-your-home-from-fall-winter-storms/",
+      "condition": null,
+      "aliases": [
+        "/blog/t.hail-damage/2/hail-damage-749082999/",
+        "/blog/t.hail-damage/"
       ],
       "retainIncomingQuery": true
     }

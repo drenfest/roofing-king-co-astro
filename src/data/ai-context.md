@@ -46,7 +46,7 @@ Approved contextual links are maintained in `internal-link-plan.json`. This page
 | navigation-photo-selections.json / navigation-atlas.json / navigation-images.json | Explicit unique menu image choices and generated one-request atlas metadata |
 | brand-library.json / brand-pages.json | Proportional source logos, brand identity, material categories and existing product-library destinations. Keep service-editorial.json, service-pages.json and product-pillar.json brandIds current with all catalog brands in each represented material category; About uses home.brands. Do not leave roofing bars at GAF alone or siding bars at the original four brands. Preserve empty brand selections for services without documented manufacturers. |
 | blog-articles.json / blog-article-types.ts | Structured native article bodies, photos, FAQ sections, source author/date and hero |
-| blog-routes.json / blog-url-map.json | Category-first canonical article URL policy, term assignments and preserved aliases |
+| blog-routes.json / blog-url-map.json | Category-first canonical article URL policy, term assignments and preserved aliases, including reviewed legacy collection/date/author aliases in blog-url-map.json |
 | blog-index.json / blog-hubs.json / blog-archives.json | Main/category/topic hubs and actual collection membership |
 | featured-articles.json / featured-articles.ts | Contextual cards for relevant service families and location topics; no empty block |
 | project-gallery.json / project-gallery.ts / gallery-media.json | Curated photo inventory, service tags, supplied/reference kinds, two-row page batches and responsive derivatives |
