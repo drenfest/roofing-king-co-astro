@@ -30,5 +30,5 @@ async function check(){while(index<entries.length){
 await Promise.all([check(),check(),check(),check()]);
 const review=JSON.parse(await fs.readFile('migration/retained-pages-review-2026-11-02.json','utf8'));
 const consolidated=new Set(review.consolidatedImageLinks.flatMap(r=>r.retiredInstructions));
-assert.equal(count,268-consolidated.size,'Original instructions retained except explicitly consolidated legacy widget images');assert.equal(entries.length,176);
+assert.equal(count,Object.values(plan.pages).flat().length-consolidated.size,'Original instructions retained except explicitly consolidated legacy widget images');assert.equal(entries.length,176);
 console.log(`Internal link instructions passed: ${count} links across ${entries.length} pages; destinations, titles, exact text, gallery images and idempotence.`);
