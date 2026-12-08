@@ -31,3 +31,5 @@ No Google Ads conversion import or Ads account link is claimed. GA4 key events a
 GitHub owns verification and deployment. check:analytics exercises URL redaction, production guards, widget-source validation and booking deduplication. Public release and GA4 ingestion are checked separately after deployment; browser dispatch alone is not account receipt.
 
 Sources: https://developers.google.com/tag-platform/gtagjs/configure and https://developer.calendly.com/api-docs/overview/embedding/notifying-the-parent-window
+
+Seven event-scoped custom dimensions were registered: cta_location, contact_method, lead_type, page_type, content_type, section_id and provider. Product views are restricted to the actual detail overview; catalog cards do not create a detail view simply by appearing in the collection markup.

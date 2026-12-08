@@ -54,8 +54,8 @@ export function initAnalytics() {
   const path = location.pathname;
   const pageType = path === '/' ? 'home' : path.startsWith('/blog/') ? 'article_or_blog' : path.startsWith('/products/') ? 'product_or_collection' : /calculator/.test(path) ? 'calculator' : /contact-us/.test(path) ? 'contact' : /offers/.test(path) ? 'offer' : 'service_or_company';
   track('content_view', { page_type: pageType });
-  const product = document.querySelector<HTMLElement>('[data-product-options]')?.dataset.productOptions;
-  if (product && path.startsWith('/products/')) track('product_view', { item_id: product });
+  const product = document.querySelector<HTMLElement>('#product-overview [data-product-options]')?.dataset.productOptions;
+  if (product) track('product_view', { item_id: product });
   document.addEventListener('click', event => {
     const target = event.target instanceof Element ? event.target : null;
     if (!target) return;
