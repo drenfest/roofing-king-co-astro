@@ -24,6 +24,50 @@
         "existing_destination": null,
         "destination": "/roofing/gaf/master-elite/",
         "destination_page_title": "The benefits of a GAF Master Elite® roofer"
+      },
+      {
+        "id": "link-269",
+        "action": "wrap_existing_text",
+        "text_to_wrap": "repair",
+        "section": {
+          "label": "Questions Columbus homeowners ask",
+          "heading": "Questions Columbus homeowners ask",
+          "heading_level": 2,
+          "section_id": null,
+          "heading_path": [
+            "Questions Columbus homeowners ask"
+          ],
+          "component": "FAQSection",
+          "selector": "main [data-component=\"FAQSection\"] details:nth-of-type(2) p",
+          "proposed_section": false
+        },
+        "placement": "Wrap the identified occurrence within this paragraph.",
+        "paragraph_context": "It depends on the roof's age, how widespread the damage is, and whether leaks keep returning. A small problem on a roof with years left is usually a repair. Widespread wear, several leaks or a roof near the end of its life usually points to replacement. Our free inspection gives you a clear picture of the roof's condition before you decide.",
+        "existing_destination": null,
+        "destination": "/roofing/repair/",
+        "destination_page_title": "Roof repair in Columbus, OH"
+      },
+      {
+        "id": "link-270",
+        "action": "wrap_existing_text",
+        "text_to_wrap": "replacement",
+        "section": {
+          "label": "Questions Columbus homeowners ask",
+          "heading": "Questions Columbus homeowners ask",
+          "heading_level": 2,
+          "section_id": null,
+          "heading_path": [
+            "Questions Columbus homeowners ask"
+          ],
+          "component": "FAQSection",
+          "selector": "main [data-component=\"FAQSection\"] details:nth-of-type(2) p",
+          "proposed_section": false
+        },
+        "placement": "Wrap the identified occurrence within this paragraph.",
+        "paragraph_context": "It depends on the roof's age, how widespread the damage is, and whether leaks keep returning. A small problem on a roof with years left is usually a repair. Widespread wear, several leaks or a roof near the end of its life usually points to replacement. Our free inspection gives you a clear picture of the roof's condition before you decide.",
+        "existing_destination": null,
+        "destination": "/roofing/replacement/",
+        "destination_page_title": "Roof replacement in Columbus, OH"
       }
     ],
     "/about-us/": [
