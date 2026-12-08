@@ -1,0 +1,9 @@
+---
+// The existing Roof King property and stream retain historical reporting.
+const config = { measurementId: 'G-G1SVVJK911', enabled: process.env.SITE_ENVIRONMENT === 'production' };
+---
+<script id="rk-analytics-config" type="application/json" set:html={JSON.stringify(config)} />
+<script>
+  import { initAnalytics } from '../scripts/analytics';
+  initAnalytics();
+</script>

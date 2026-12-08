@@ -66,6 +66,7 @@ Parent guidance: [src](../ai-context.md).
 ### Direct files
 
 - [AccessoryBenefitDiagram.astro](AccessoryBenefitDiagram.astro)
+- [Analytics.astro](Analytics.astro)
 - [ArticleChecklist.astro](ArticleChecklist.astro)
 - [ArticleImage.astro](ArticleImage.astro)
 - [ArticleSection.astro](ArticleSection.astro)
@@ -74,6 +75,7 @@ Parent guidance: [src](../ai-context.md).
 - [BlogCardFilters.astro](BlogCardFilters.astro)
 - [BlogHub.astro](BlogHub.astro)
 - [BlogNavigation.astro](BlogNavigation.astro)
+- [BookingDialog.astro](BookingDialog.astro)
 - [BrandStrip.astro](BrandStrip.astro)
 - [Breadcrumbs.astro](Breadcrumbs.astro)
 - [CardSection.astro](CardSection.astro)
@@ -176,3 +178,5 @@ MaterialInstallation supports actual product destinations and an existing servic
 ServicePaths accepts an optional item.image/item.caption for authored decision topics that are not a child-page summary; these use data-topic-photo. Actual child-service cards still resolve and validate the destination hero through data-child-hero. Keep one image under each eyebrow, lazy loading, intrinsic dimensions and explicit illustration/reference provenance. StormDamageCallout supports optional href/label so a service hub does not link to itself. FeaturedArticles supports title and preferredPaths while retaining catalog-backed cards and empty-state omission.
 
 Customer-facing image tips containing “Illustrative” were removed at the client’s request on November 2, 2026. Keep source/provenance classification internally and descriptive alt text, but do not regenerate these labels, hero credits or disclaimer captions. Omit empty caption markup and retain useful manufacturer credits.
+
+Analytics and BookingDialog are shared by both document shells. Analytics uses the existing Roof King stream only in production on the public production hosts. BookingDialog progressively enhances the existing Calendly links with its official lazy widget and preserves external/no-JavaScript fallback. Never treat a contact click or Roofr iframe view as a completed lead.

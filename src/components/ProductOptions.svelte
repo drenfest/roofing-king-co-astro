@@ -1,4 +1,5 @@
 <script lang="ts">
+  import {track} from '../scripts/analytics';
   import { onMount } from 'svelte';
   import { explainProductBadge } from '../data/product-explanations';
   import type { ProductPresentation } from '../data/product-types';
@@ -12,6 +13,7 @@
   function choose(event:MouseEvent, id:string) {
     if(event.ctrlKey || event.metaKey || event.shiftKey || event.altKey)return;
     event.preventDefault();selected=id;failed=false;
+    track('product_color_select', {item_id:product.id,color_id:id});
   }
   onMount(()=>{enhanced=true;});
 </script>

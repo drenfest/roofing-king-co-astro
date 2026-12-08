@@ -11,6 +11,8 @@ Parent guidance: [src](../ai-context.md).
 
 ### Direct files
 
+- [analytics.ts](analytics.ts)
+- [booking.ts](booking.ts)
 - [motion.ts](motion.ts)
 - [service-area-map.ts](service-area-map.ts)
 
@@ -20,3 +22,5 @@ Parent guidance: [src](../ai-context.md).
 
 Refresh only the generated blocks with `npm run docs:context`. Keep purpose, rules and component guidance outside those blocks; the updater preserves them. GitHub Actions runs `npm run check:contexts` to detect missing/stale maps or broken links; local verification is optional.
 <!-- directory-inventory:end -->
+
+analytics.ts owns production-only GA4 dispatch, sanitized URLs, contact/engagement events and delegated interaction tracking. booking.ts owns the lazy official Calendly widget and validates exact message origin plus iframe source before counting a deduplicated generate_lead. No form/search input values, invitee details or booking URIs are sent. See migration/analytics-tracking-2026-12-08.md.

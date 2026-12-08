@@ -1,0 +1,21 @@
+---
+import contact from '../data/project-contact.json';
+---
+<dialog class="rk-booking-dialog" id="rk-booking-dialog" aria-labelledby="rk-booking-title" data-booking-url={contact.bookingUrl}>
+  <header><h2 id="rk-booking-title">Book an inspection</h2><button type="button" data-booking-close aria-label="Close appointment scheduler">×</button></header>
+  <div id="rk-booking-widget" class="rk-booking-widget"></div>
+  <p>Having trouble loading the calendar? <a href={contact.bookingUrl} data-booking-fallback title="Open the Roof King scheduler in a new tab" target="_blank" rel="noopener noreferrer">Open the scheduler in a new tab</a>.</p>
+</dialog>
+<script>
+  import { initBooking } from '../scripts/booking';
+  initBooking();
+</script>
+<style>
+  .rk-booking-dialog{width:min(1000px,calc(100% - 1.5rem));max-height:94dvh;padding:0;background:#fcfaf5;color:#242321;border:0;border-top:3px solid #fe6600;border-radius:3px;}
+  .rk-booking-dialog::backdrop{background:rgb(0 0 0 / 65%);}
+  header{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.75rem 1.25rem;border-bottom:1px solid #d9d1c4;}
+  h2{margin:0;font-size:1.1rem;}button{font:inherit;font-size:1.8rem;background:transparent;border:0;cursor:pointer;padding:.25rem .6rem;color:inherit;}
+  button:focus-visible,a:focus-visible{outline:3px solid #fe6600;outline-offset:3px;}
+  :global(#rk-booking-widget iframe){width:100%;height:100%;border:0;}
+  .rk-booking-widget{height:min(720px,72dvh);min-width:280px;}p{padding:.75rem 1.25rem;margin:0;font-size:.85rem;}a{color:#a63d00;}
+</style>

@@ -63,3 +63,5 @@ Customer reviews must come from external review platforms only (Google, BBB, Ang
 PolishedServicePage supports reviewPresentation.credentialsDescription and credentialItems for page-specific trust content through the existing CredentialsSection. Commercial pages keep project-specific workmanship terms and do not inherit residential GAF product authorization or a blanket commercial five-year promise.
 
 DocumentLayout accepts optional fullTitle for approved page-specific SEO titles; other pages retain the shared suffix. PolishedServicePage passes optional editorial.pageTitle, authored storm-callout destinations and article preferences without changing canonical/indexing behavior.
+
+DocumentLayout and SiteLayout include Analytics in head and BookingDialog at body end so every public page family shares tracking and confirmed booking behavior. Private HUD and nonproduction hosts/builds do not collect GA4 events.

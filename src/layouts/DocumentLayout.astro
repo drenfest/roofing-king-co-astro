@@ -1,5 +1,7 @@
 ---
 import site from '../data/site.json';
+import Analytics from '../components/Analytics.astro';
+import BookingDialog from '../components/BookingDialog.astro';
 import SiteMotion from '../components/SiteMotion.astro';
 import { robotsForPath } from '../../scripts/indexing-policy.mjs';
 interface Props { title: string; description: string; canonicalPath: string; image?: string; fullTitle?:string; }
@@ -13,6 +15,7 @@ const schema = {
 <!doctype html>
 <html lang="en">
   <head>
+    <Analytics />
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle||`${title} | Roof King & Restoration`}</title>
@@ -33,5 +36,5 @@ const schema = {
     <slot name="head" />
     <SiteMotion />
   </head>
-  <body><a class="rk-skip-link" href="#content">Skip to content</a><slot /></body>
+  <body><a class="rk-skip-link" href="#content">Skip to content</a><slot /><BookingDialog /></body>
 </html>

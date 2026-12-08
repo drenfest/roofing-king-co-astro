@@ -93,6 +93,7 @@ Parent guidance: [repository](../ai-context.md).
 - [build-roofing-hero-review.mjs](build-roofing-hero-review.mjs)
 - [build-service-review.mjs](build-service-review.mjs)
 - [build-site.mjs](build-site.mjs)
+- [check-analytics.mjs](check-analytics.mjs)
 - [check-blog-hubs.mjs](check-blog-hubs.mjs)
 - [check-blog-urls.mjs](check-blog-urls.mjs)
 - [check-built-routes.mjs](check-built-routes.mjs)
@@ -190,3 +191,5 @@ check:siding-review is part of the GitHub-owned verify gate. It protects the fiv
 verify.mjs runs the ordered verify:steps manifest in GitHub. Source/type/build failures stop dependent work; after a successful build, checks continue independently and emit one VERIFICATION_RESULT summary of all failing check names. Deployment remains blocked on any failure. Models should consume that compact result and bounded error excerpts, not successful logs.
 
 For an authorized go-live request, commit the approved changes and run `npm run go-live`. This pushes committed main and stays attached to the matching GitHub release; it reports the active flow, immediately surfaces failure annotations with check/file/page details, exits nonzero on failure, and confirms the public release marker before reporting LIVE. Use `npm run deploy:watch` to attach after an existing push. Keep following the command until it returns; fix a reported failure, commit, and run it again. Do not replace this with a push-only handoff or a chat-specific scheduled monitor.
+
+check:analytics runs in the GitHub Source & types flow and covers production guards, URL redaction, trusted booking origin/source and lead deduplication.

@@ -27,6 +27,7 @@ Parent guidance: [repository](../ai-context.md).
 
 ### Direct files
 
+- [analytics-tracking-2026-12-08.md](analytics-tracking-2026-12-08.md)
 - [attic-insulation-content-review-2026-11-01.json](attic-insulation-content-review-2026-11-01.json)
 - [blog-article-components.json](blog-article-components.json)
 - [blog-url-migration.json](blog-url-migration.json)
