@@ -3,7 +3,7 @@ title: Roof Repair & Replacement in Columbus, OH | Roof King
 permalink: /columbus-oh/roofing/
 description: Roof repair and replacement in Columbus, OH. Review roof condition,
   materials, flashing and written estimates with Roof King & Restoration.
-canonicalPath: /columbus-oh/roofing/
+canonicalPath: "/roofing/"
 category: Local service
 source: wordpress
 sourcePath: /columbus-oh/roofing/

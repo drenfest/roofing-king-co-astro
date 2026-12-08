@@ -2,7 +2,7 @@
 title: "Roof Calculator"
 permalink: "/roof-calculator/"
 description: "Roof Calculator Discover What Your Roof Could Cost in Minutes Replacing or repairing a roof is a big decision, but understanding the investment shouldn’t be "
-canonicalPath: "/roof-calculator/"
+canonicalPath: "/roofing-calculator/"
 category: "Tool"
 source: "wordpress"
 sourcePath: "/roof-calculator/"

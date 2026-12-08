@@ -1016,7 +1016,7 @@
       "file": "src/content/pages/columbus-oh/roofing/index.md",
       "source": "wordpress",
       "wordpressId": 68,
-      "canonicalPath": "/columbus-oh/roofing/",
+      "canonicalPath": "/roofing/",
       "notes": [],
       "words": 852
     },
@@ -1162,7 +1162,7 @@
       "file": "src/content/pages/dayton-roofers/index.md",
       "source": "wordpress",
       "wordpressId": 25,
-      "canonicalPath": "/dayton-roofers/",
+      "canonicalPath": "/dayton-oh/roofing/",
       "notes": [],
       "words": 830
     },
@@ -5256,7 +5256,7 @@
       "file": "src/content/pages/roof-calculator/index.md",
       "source": "wordpress",
       "wordpressId": 49,
-      "canonicalPath": "/roof-calculator/",
+      "canonicalPath": "/roofing-calculator/",
       "notes": [],
       "words": 217
     },

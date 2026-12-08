@@ -2,7 +2,7 @@
 title: "Dayton Roofing Company"
 permalink: "/dayton-roofers/"
 description: "Exterior Services Roofing Contractors in Dayton Ohio Tackle your roof remodel with confidence knowing the region's hardest-working roofing contractors are on"
-canonicalPath: "/dayton-roofers/"
+canonicalPath: "/dayton-oh/roofing/"
 category: "Local service"
 source: "wordpress"
 sourcePath: "/dayton-roofers/"
