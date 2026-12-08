@@ -6,7 +6,7 @@ This directory retains a route/source record. Read the ownership block below bef
 ## Route ownership
 
 - Record permalink: `/roof-calculator/`.
-- Canonical target: `/roof-calculator/`.
+- Canonical target: `/roofing-calculator/`.
 - Manifest paths using this record: `/roof-calculator/`.
 - Content family: Native service / location (family calculator, city Columbus).
 - Renderer: `src/layouts/PolishedServicePage.astro`.

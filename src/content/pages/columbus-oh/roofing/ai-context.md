@@ -6,11 +6,11 @@ This directory retains a route/source record. Read the ownership block below bef
 ## Route ownership
 
 - Record permalink: `/columbus-oh/roofing/`.
-- Canonical target: `/columbus-oh/roofing/`.
+- Canonical target: `/roofing/`.
 - Manifest paths using this record: `/columbus-oh/roofing/`.
-- Content family: Native service / location (family roofing-local, city Columbus).
-- Renderer: `src/layouts/PolishedServicePage.astro`.
-- Edit visible content in: `src/data/service-editorial.json; src/data/service-copy.json`.
+- Content family: Reference roofing service.
+- Renderer: `src/layouts/ServiceLanding.astro`.
+- Edit visible content in: `src/data/roofing-landing.json`.
 - Recorded source: `wordpress`; sourcePath: `/columbus-oh/roofing/`.
 
 Edit route identity/presentation separately from full source copy. Preserve topic IDs, source paragraphs, child destinations and the estimate placement. Use existing section/gallery/comparison data.

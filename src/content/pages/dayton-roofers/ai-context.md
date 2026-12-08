@@ -6,7 +6,7 @@ This directory retains a route/source record. Read the ownership block below bef
 ## Route ownership
 
 - Record permalink: `/dayton-roofers/`.
-- Canonical target: `/dayton-roofers/`.
+- Canonical target: `/dayton-oh/roofing/`.
 - Manifest paths using this record: `/dayton-roofers/`.
 - Content family: Native service / location (family roofing-local, city Dayton).
 - Renderer: `src/layouts/PolishedServicePage.astro`.
