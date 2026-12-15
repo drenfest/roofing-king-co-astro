@@ -1,7 +1,7 @@
 ---
 title: "Accessibility statement"
 permalink: "/accessibility/"
-description: "HomeAccessibility Accessibility statementLast updated September 22, 2026 We want this site usable by everyone, including people using screen readers, keyboar"
+description: "Read Roof King & Restoration’s website accessibility statement and learn how to report an accessibility issue."
 canonicalPath: "/accessibility/"
 category: "Policy"
 source: "published-static-build"

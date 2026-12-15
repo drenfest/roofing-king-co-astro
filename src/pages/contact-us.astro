@@ -18,7 +18,7 @@ const address=`${site.address.streetAddress}, ${site.address.addressLocality}, $
 const directions=`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(site.name+' '+address)}`;
 const map=`https://maps.google.com/maps?q=${encodeURIComponent(address)}&z=14&output=embed`;
 ---
-<DocumentLayout title="Contact Roof King & Restoration" description="Call Roof King & Restoration, book an inspection, or discuss your roofing, siding and exterior project. Find our Columbus office and contact details." canonicalPath="/contact-us/" image={hero.image}>
+<DocumentLayout title="Contact Us" description="Call Roof King & Restoration, book an inspection, or discuss your roofing, siding and exterior project. Find our Columbus office and contact details." canonicalPath="/contact-us/" image={hero.image}>
  <SiteHeader client:load/>
  <main id="content" class="rk-site-main rk-service-landing rk-contact-page" data-component="ContactPage">
   <PageHero variant="service" hero={{...hero,eyebrow:'Contact Roof King & Restoration',title:'Let’s talk about your home.',description:'Roof repairs, new siding or damage after a storm? Tell us what’s happening at your property and what you’d like to improve.',bookingUrl:hero.bookingUrl,bookingLabel:'Book an inspection',note:'Prefer to talk first? Call our team about your project.'}}/>
