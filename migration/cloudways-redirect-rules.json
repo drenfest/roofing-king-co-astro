@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "reviewedAt": "2026-12-03",
+  "reviewedAt": "2026-12-16",
   "applicationId": 6519803,
   "serverId": 1269393,
   "canonicalOrigin": "https://www.roofkingco.com",
   "sourceRegistry": "migration/route-redirects.json",
   "ruleLimit": 25,
-  "aliasCount": 68,
+  "aliasCount": 71,
   "policy": "Apply these exact case-sensitive Source expressions as Cloudways application Web Rules, Permanent301, keeping the original query string, with no attached condition. The registry remains the destination authority. Preserve static Astro fallbacks for previews and Apache rules for compatible hosts; neither proves an HTTP redirect on the current Nginx stack.",
   "evidence": [
     "The deployed Nginx application served existing Apache redirects as HTTP200 meta-refresh fallbacks on November29.",
@@ -18,7 +18,8 @@
     "The Cloudways save API limits each Source to 200 characters. The three Dublin aliases share an exact factored Source prefix and one captured slug, preserving their sole canonical destination within that limit.",
     "All25 application Web Rules were saved successfully in Cloudways. Fresh HTTP checks confirmed that only /home.htm and /Home.htm without a final slash receive one preliminary HTTPS301 to the identical path plus slash with the query intact, followed by the canonical301. Their slash forms and the other tested Home aliases redirect directly. The live guard permits only those two exact normalization paths.",
     "December3 offline extension adds only24 source-backed aliases from legacy-404-redirect-proposals.json. Four unsupported paths remain outside every rule. Exact observed cursor IDs/page numbers are allowlisted; no arbitrary tag/archive catch-all is introduced.",
-    "Legacy hail-damage taxonomy aliases target the Storm-Ready article from source post125, preserving old membership rather than matching the different current hail-damage tag by name."
+    "Legacy hail-damage taxonomy aliases target the Storm-Ready article from source post125, preserving old membership rather than matching the different current hail-damage tag by name.",
+    "December 16 extension adds three undated article aliases that Google reported as 404 and that have exact same-slug canonical articles (the-5-step-roofing-process, post-storm-roof-inspection-checklist, should-i-go-with-gaf-shingles) by widening legacy-03, legacy-14 and legacy-11; rule count unchanged. The dated /blog/p.260814000/columbus-roof-damage-... alias remains 404 because no rule slot or Source length is available."
   ],
   "rules": [
     {
@@ -53,13 +54,14 @@
       "id": "legacy-03",
       "status": 301,
       "keepOriginalQueryString": true,
-      "source": "^/blog/(?:(?:p[.]251029000/)?(columbus-roofs-face-wind-gusts-over-40-mph-during-fall-stormsenough-to-lift)|p[.]250321000/(the-5-step-roofing-process))/?$",
+      "source": "^/blog/(?:(?:p[.]251029000/)?(columbus-roofs-face-wind-gusts-over-40-mph-during-fall-stormsenough-to-lift)|(?:p[.]250321000/)?(the-5-step-roofing-process))/?$",
       "destination": "https://www.roofkingco.com/blog/roofing/$1$2/",
       "condition": null,
       "aliases": [
         "/blog/columbus-roofs-face-wind-gusts-over-40-mph-during-fall-stormsenough-to-lift/",
         "/blog/p.251029000/columbus-roofs-face-wind-gusts-over-40-mph-during-fall-stormsenough-to-lift/",
-        "/blog/p.250321000/the-5-step-roofing-process/"
+        "/blog/p.250321000/the-5-step-roofing-process/",
+        "/blog/the-5-step-roofing-process/"
       ],
       "retainIncomingQuery": true
     },
@@ -139,11 +141,12 @@
       "id": "legacy-11",
       "status": 301,
       "keepOriginalQueryString": true,
-      "source": "^/(?:blog/p[.]250409000/should-i-go-with-gaf-shingles-for-my-roof-replacement)/?$",
+      "source": "^/blog/(?:p[.]250409000/)?should-i-go-with-gaf-shingles-for-my-roof-replacement/?$",
       "destination": "https://www.roofkingco.com/blog/gaf-roofing/should-i-go-with-gaf-shingles-for-my-roof-replacement/",
       "condition": null,
       "aliases": [
-        "/blog/p.250409000/should-i-go-with-gaf-shingles-for-my-roof-replacement/"
+        "/blog/p.250409000/should-i-go-with-gaf-shingles-for-my-roof-replacement/",
+        "/blog/should-i-go-with-gaf-shingles-for-my-roof-replacement/"
       ],
       "retainIncomingQuery": true
     },
@@ -151,12 +154,13 @@
       "id": "legacy-14",
       "status": 301,
       "keepOriginalQueryString": true,
-      "source": "^/blog/(?:p[.]250702000/(post-storm-roof-inspection-checklist-what-to-do-before-calling-insurance)|p[.]250917000/(storm-ready-roofing-protecting-your-home-from-fall-winter-storms))/?$",
+      "source": "^/blog/(?:(?:p[.]250702000/)?(post-storm-roof-inspection-checklist-what-to-do-before-calling-insurance)|p[.]250917000/(storm-ready-roofing-protecting-your-home-from-fall-winter-storms))/?$",
       "destination": "https://www.roofkingco.com/blog/roofing/$1$2/",
       "condition": null,
       "aliases": [
         "/blog/p.250702000/post-storm-roof-inspection-checklist-what-to-do-before-calling-insurance/",
-        "/blog/p.250917000/storm-ready-roofing-protecting-your-home-from-fall-winter-storms/"
+        "/blog/p.250917000/storm-ready-roofing-protecting-your-home-from-fall-winter-storms/",
+        "/blog/post-storm-roof-inspection-checklist-what-to-do-before-calling-insurance/"
       ],
       "retainIncomingQuery": true
     },
