@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { applyPageIndexing, indexingHeaders, protectedRobots, publicRobots, robotsForPath, robotsTxt, siteEnvironment } from './indexing-policy.mjs';
+import { applyPageIndexing, archiveRobots, indexingHeaders, protectedRobots, publicRobots, robotsForPath, robotsTxt, siteEnvironment } from './indexing-policy.mjs';
 import { assertApachePolicy, assertIndexingMeta } from './check-indexing.mjs';
 
 const inherited = process.env.SITE_ENVIRONMENT;
@@ -16,6 +16,11 @@ for (const pathname of ['/hud/', '/hud/index.php']) {
   assert.equal(robotsForPath(pathname, 'production'), 'noindex, nofollow');
   assert.equal(robotsForPath(pathname, 'staging'), 'noindex, nofollow');
 }
+for (const pathname of ['/tag/dublin-oh/', '/category/roofing/', '/category/gaf-roofing/']) {
+  assert.equal(robotsForPath(pathname, 'production'), 'noindex, follow');
+  assert.equal(robotsForPath(pathname, 'staging'), 'noindex, follow');
+}
+for (const pathname of ['/blog/', '/blog/categories/', '/blog/topics/', '/blog/roofing/the-5-step-roofing-process/']) assert.equal(robotsForPath(pathname, 'production'), 'index, follow');
 const page = content => `<html><head>${content}</head><body><main>Public content</main></body></html>`;
 assertIndexingMeta(page('<meta name="robots" content="index, follow">'), publicRobots, 'Valid public fixture');
 for (const bad of [
@@ -29,6 +34,7 @@ const stale = page('<meta name="robots" content="noindex, nofollow"><meta name="
 assertIndexingMeta(applyPageIndexing(stale, '/siding/', 'production'), publicRobots, 'Remove stale production directives');
 assertIndexingMeta(applyPageIndexing(stale, '/siding/', 'staging'), publicRobots, 'Remove staging noindex too');
 assertIndexingMeta(applyPageIndexing(stale, '/hud/', 'production'), protectedRobots, 'Keep HUD noindex');
+assertIndexingMeta(applyPageIndexing(page('<meta name="robots" content="index, follow">'), '/tag/columbus-oh/', 'production'), archiveRobots, 'Tag archives are noindex, follow');
 assertIndexingMeta(applyPageIndexing(page('<meta http-equiv="refresh" content="0;url=/about-us/">'), '/about/', 'production'), publicRobots, 'No noindex on redirect stubs');
 assertApachePolicy(indexingHeaders('production'), 'production');
 assertApachePolicy(indexingHeaders('staging'), 'staging');
@@ -36,4 +42,4 @@ assert.throws(() => assertApachePolicy(indexingHeaders('production') + '\nHeader
 assert.throws(() => assertApachePolicy(indexingHeaders('staging'), 'production'));
 assert.match(robotsTxt('production'), /Disallow: \/hud\//);
 assert.equal(robotsTxt('staging'), robotsTxt('production'));
-console.log('Indexing regression fixtures passed: noindex only on HUD, stale/conflicting directive removal and blanket header rejection.');
+console.log('Indexing regression fixtures passed: noindex only on HUD and tag/category archives, stale/conflicting directive removal and blanket header rejection.');

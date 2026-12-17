@@ -58,7 +58,7 @@ export async function assertCloudwaysRedirectRules(){
  }
  const aliases=new Set(Object.keys(redirects).flatMap(alias=>[alias,alias.slice(0,-1)]));
  const slugA='replacing-your-roof-in-columbus-why-hiring-experts-is-the-best-choice',slugB='replace-your-home-siding-in-columbus-with-expert-help';
- const negatives=new Set([...retiredPaths,'/HOME/','/project-gallery/1257955/','/project-gallery/roofing-columbus-oh-village-dr-1257959/','/blog/pX250115000/'+slugA+'/','/blog/p.250115001/'+slugA+'/','/blog/p.250115000/'+slugB+'/']);
+ const negatives=new Set([...retiredPaths,'/HOME/','/project-gallery/1257952/','/project-gallery/roofing-columbus-oh-village-dr-1257968/','/blog/pX250115000/'+slugA+'/','/blog/p.250115001/'+slugA+'/','/blog/p.250115000/'+slugB+'/']);
  const dublinSlug='roofing-contractors-dublin-oh-what-homeowners-should-know-before-hiring-a';
  for(const candidate of ['/blog/'+dublinSlug+'/','/blog/p.260622001/best-'+dublinSlug+'/','/blog/p.260622000/best-best-'+dublinSlug+'/'])negatives.add(candidate);
  for(const candidate of ["/blog/d.2606/8/739377999/","/blog/d.2607/4/739377999/","/blog/t.gaf-roofing-options/3/gaf-roofing-options-749590999/","/blog/t.gaf-roofing-options/2/gaf-roofing-options-000000000/","/blog/t.roofing-process/2/gaf-roofing-options-749678999/"])negatives.add(candidate);
@@ -98,7 +98,7 @@ export async function checkCloudwaysRedirects(expectedCommit){
    checked++;
   }
  }));
- for(const path of [...retiredPaths,'/HOME/','/project-gallery/1257955/']){
+ for(const path of [...retiredPaths,'/HOME/','/project-gallery/1257952/']){
   const response=await fetch(new URL(path,config.canonicalOrigin),{method:'HEAD',redirect:'manual',cache:'no-store',signal:AbortSignal.timeout(30000)});
   assert.equal(response.status,404,path+' must remain 404 without an unrelated redirect');
  }

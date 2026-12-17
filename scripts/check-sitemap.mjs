@@ -24,8 +24,8 @@ for(const file of await htmlFiles('dist')){
 }
 assert.deepEqual(urls,[...new Set(expected)].sort());
 for(const url of urls){assert.equal(new URL(url).origin,site.url);assert.equal(new URL(url).hash,'');assert.equal(new URL(url).search,'');}
-if(policy.environment==='production')for(const suffix of ['/','/blog/','/category/roofing/','/tag/columbus-oh/','/roofing/','/service-areas/','/offers/payments/'])assert.ok(urls.includes(site.url+suffix));
-for(const suffix of ['/gallery/','/migration-review/','/404.html','/about/','/contact/'])assert.ok(!urls.includes(site.url+suffix));
+if(policy.environment==='production')for(const suffix of ['/','/blog/','/roofing/','/service-areas/','/offers/payments/'])assert.ok(urls.includes(site.url+suffix));
+for(const suffix of ['/gallery/','/migration-review/','/404.html','/about/','/contact/','/category/roofing/','/tag/columbus-oh/'])assert.ok(!urls.includes(site.url+suffix));
 assert.equal($('changefreq,priority').length,0,'Do not manufacture change frequencies or priorities.');
 // lastmod must come from page change history (scripts/sitemap.mjs), never from the build time.
 const lastmods=$('urlset>url').map((_i,el)=>$(el).children('lastmod').text()).get();

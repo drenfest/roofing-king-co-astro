@@ -7,9 +7,12 @@ import { htmlFiles } from './html-attributes.mjs';
 
 export const publicRobots = 'index, follow';
 export const protectedRobots = 'noindex, nofollow';
+// December 17, 2026 (client-approved): blog tag and category archives stay
+// crawlable for their article links but are kept out of Google's index and the sitemap.
+export const archiveRobots = 'noindex, follow';
 export const indexingBlock = /# BEGIN INDEXING POLICY\n[\s\S]*?# END INDEXING POLICY/;
 
-// Profiles identify release artifacts; only the authenticated HUD retains noindex.
+// Profiles identify release artifacts; the authenticated HUD and blog tag/category archives carry noindex.
 export function siteEnvironment(value = process.env.SITE_ENVIRONMENT) {
   if (value === undefined) return 'staging';
   if (!['production', 'staging'].includes(value)) throw new Error('SITE_ENVIRONMENT must be production or staging');
@@ -20,9 +23,14 @@ export function isPublicPath(pathname) {
   return !/^\/hud(?:\/|$)/i.test(pathname);
 }
 
+export function isArchivePath(pathname) {
+  return /^\/(?:tag|category)\//.test(pathname);
+}
+
 export function robotsForPath(pathname, environment = siteEnvironment()) {
   siteEnvironment(environment);
-  return isPublicPath(pathname) ? publicRobots : protectedRobots;
+  if (!isPublicPath(pathname)) return protectedRobots;
+  return isArchivePath(pathname) ? archiveRobots : publicRobots;
 }
 
 export function robotsTxt(environment = siteEnvironment()) {

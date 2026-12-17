@@ -4,7 +4,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { load } from 'cheerio';
 import { htmlFiles } from './html-attributes.mjs';
-import { indexingBlock, indexingHeaders, isPublicPath, publicRobots, protectedRobots, readBuildPolicy, robotsTxt, siteEnvironment } from './indexing-policy.mjs';
+import { indexingBlock, indexingHeaders, isPublicPath, publicRobots, protectedRobots, readBuildPolicy, robotsForPath, robotsTxt, siteEnvironment } from './indexing-policy.mjs';
 import manifest from '../migration/route-manifest.json' with { type: 'json' };
 
 const records = new Map(manifest.routes.map(route => [route.path, route]));
@@ -34,8 +34,9 @@ export async function checkBuiltIndexing(root, expectedEnvironment) {
     const relative = path.relative(root, filename).split(path.sep).join('/');
     const pathname = '/' + relative.replace(/(?:^|\/)index\.html$/, '/').replace(/^\//, '');
     const redirect = $('meta[http-equiv]').toArray().some(el => /refresh/i.test($(el).attr('http-equiv') || ''));
-    const eligible = isPublicPath(pathname);
-    assertIndexingMeta(html, eligible ? publicRobots : protectedRobots, pathname);
+    const expectedRobots = robotsForPath(pathname, policy.environment);
+    const eligible = expectedRobots === publicRobots;
+    assertIndexingMeta(html, expectedRobots, pathname);
     if (eligible) indexable++; else protectedCount++;
     const canonical = $('link[rel=canonical]').attr('href');
     if (records.has(pathname) && !redirect) {
