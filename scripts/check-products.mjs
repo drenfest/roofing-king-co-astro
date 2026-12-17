@@ -64,13 +64,13 @@ const detailRecords=JSON.parse(await fs.readFile('src/data/product-details.json'
 for(const [path,data]of Object.entries(detailRecords).filter(([,data])=>catalog[data.key])){
   const detail=cheerio.load(await fs.readFile('dist'+path+'index.html','utf8'));
   assert.equal(detail('h1').length,1);assert.equal(detail('main').length,1);
-  assert.equal(detail('link[rel=canonical]').attr('href'),'https://roofkingco.com'+path);
+  assert.equal(detail('link[rel=canonical]').attr('href'),'https://www.roofkingco.com'+path);
   const labels=detail('.rk-native-breadcrumbs li').map((i,e)=>detail(e).text()).get();
   assert.deepEqual(labels,['Home','Products','Roofing Products','Shingles','GAF',data.title]);
   const schemas=detail('script[type="application/ld+json"]').toArray().flatMap(e=>{const schema=JSON.parse(detail(e).text());return schema['@graph']||[schema];});
   const breadcrumbs=schemas.find(s=>s['@type']==='BreadcrumbList');
   assert.deepEqual(breadcrumbs.itemListElement.map(i=>i.name),labels);
-  const information=schemas.find(s=>s['@id']==='https://roofkingco.com'+path+'#product');
+  const information=schemas.find(s=>s['@id']==='https://www.roofkingco.com'+path+'#product');
   assert.equal(information['@type'],'WebPageElement');assert.equal(information.name,data.title);
   assert.equal(schemas.some(s=>s['@type']==='Product'),false,'Quote-only catalog does not claim an incomplete product rich result.');
   assert.equal(information.offers,undefined);
@@ -96,7 +96,7 @@ for(const [path,data]of Object.entries(detailRecords).filter(([,data])=>catalog[
 }
 assert.equal(Object.values(detailRecords).filter(data=>catalog[data.key]).length,11);
 assert.deepEqual($('.rk-native-breadcrumbs li').map((i,e)=>$(e).text()).get(),['Home','Products','Roofing Products','Shingles','GAF']);
-assert.equal($('link[rel=canonical]').attr('href'),'https://roofkingco.com/roofing/gaf/types/');
+assert.equal($('link[rel=canonical]').attr('href'),'https://www.roofkingco.com/roofing/gaf/types/');
 for(const path of ['/products/','/products/roofing/','/products/roofing/shingles/']){
   const hub=cheerio.load(await fs.readFile('dist'+path+'index.html','utf8'));assert.equal(hub('h1').length,1);assert.equal(hub('[data-product-pillar="native"]').length,1);
 }
@@ -107,7 +107,7 @@ const hubs=JSON.parse(await fs.readFile('src/data/product-pillar.json','utf8'));
 const homeBrands=cheerio.load(await fs.readFile('dist/index.html','utf8'));
 for(const name of ['Variform','LP SmartSide','Trex','James Hardie','Ply Gem','Alu-Rex','LeafFilter']){
   const path=brandPages[name];assert.ok(homeBrands('.rk-home-brand-mark[href="'+path+'"]').length,'Logo must link internally: '+name);
-  const page=cheerio.load(await fs.readFile('dist'+path+'index.html','utf8'));assert.equal(page('h1').length,1);assert.equal(page('link[rel=canonical]').attr('href'),'https://roofkingco.com'+path);
+  const page=cheerio.load(await fs.readFile('dist'+path+'index.html','utf8'));assert.equal(page('h1').length,1);assert.equal(page('link[rel=canonical]').attr('href'),'https://www.roofkingco.com'+path);
   assert.ok(page('.rk-native-breadcrumbs').text().includes(name));assert.ok(page(`a[href="${hubs[path].reference.href}"]`).length,'Primary manufacturer reference required: '+path);
 }
 for(const path of Object.keys(hubs)){const page=cheerio.load(await fs.readFile('dist'+path+'index.html','utf8'));assert.equal(page('[data-product-pillar=native]').length,1);}

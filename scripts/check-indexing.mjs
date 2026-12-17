@@ -39,7 +39,7 @@ export async function checkBuiltIndexing(root, expectedEnvironment) {
     if (eligible) indexable++; else protectedCount++;
     const canonical = $('link[rel=canonical]').attr('href');
     if (records.has(pathname) && !redirect) {
-      assert.equal(canonical, new URL(records.get(pathname).canonicalPath, policy.canonicalOrigin).href, pathname + ': preserve the approved non-www canonical');
+      assert.equal(canonical, new URL(records.get(pathname).canonicalPath, policy.canonicalOrigin).href, pathname + ': preserve the approved www canonical');
     }
     if (eligible && !redirect && records.has(pathname) && canonical && $('main').length) {
       const url = new URL(canonical);

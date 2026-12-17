@@ -5,11 +5,11 @@ import * as cheerio from 'cheerio';
 import blogUrls from '../src/data/blog-url-map.json' with {type:'json'};
 export function canonicalBlogLink(href){
  if(!href||!href.startsWith('/')&&!/^https?:\/\/(?:www\.)?roofkingco\.com(?:\/|$)/i.test(href))return href;
- let url;try{url=new URL(href,'https://roofkingco.com');}catch{return href;}
+ let url;try{url=new URL(href,'https://www.roofkingco.com');}catch{return href;}
  if(!['www.roofkingco.com','roofkingco.com'].includes(url.hostname))return href;
  const canonical=blogUrls[url.pathname.endsWith('/')?url.pathname:url.pathname+'/'];
- if(!canonical)return url.hostname==='www.roofkingco.com'?'https://roofkingco.com'+url.pathname+url.search+url.hash:href;
- return (href.startsWith('/')?'':'https://roofkingco.com')+canonical+url.search+url.hash;
+ if(!canonical)return href;
+ return (href.startsWith('/')?'':url.origin)+canonical+url.search+url.hash;
 }
 
 const logo='/media/wordpress/c10174a8f44b-8b736098-7b60-4aa7-85cc-27b1b719327f.png';
@@ -19,7 +19,7 @@ function destinationLabel(href){
  if(href.startsWith('mailto:'))return 'Email '+href.slice(7);
  if(href==='/')return 'Roof King & Restoration home';
  if(href.startsWith('#'))return 'Jump to '+clean(href.slice(1).replace(/[-_]/g,' '));
- try{const url=new URL(href,'https://roofkingco.com');return clean(decodeURIComponent(url.pathname.split('/').filter(Boolean).at(-1)||url.hostname).replace(/[-_]/g,' '));}catch{return 'Open linked content';}
+ try{const url=new URL(href,'https://www.roofkingco.com');return clean(decodeURIComponent(url.pathname.split('/').filter(Boolean).at(-1)||url.hostname).replace(/[-_]/g,' '));}catch{return 'Open linked content';}
 }
 export function completeHtmlAttributes(html){
  const $=cheerio.load(html);let images=0,links=0,urls=0;

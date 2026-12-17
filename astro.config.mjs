@@ -9,7 +9,7 @@ import indexingPolicy from './scripts/indexing-policy.mjs';
 import redirects from './migration/route-redirects.json' with {type:'json'};
 
 export default defineConfig({
-  site: 'https://roofkingco.com',
+  site: 'https://www.roofkingco.com',
   output: 'static',
   trailingSlash: 'always',
   outDir: process.env.SITE_BUILD_OUTPUT || undefined,

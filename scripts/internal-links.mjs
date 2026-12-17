@@ -8,7 +8,7 @@ import {htmlFiles} from './html-attributes.mjs';
 const normal=s=>(s||'').normalize('NFKC').replace(/[‘’]/g,"'").replace(/[–—]/g,'-').replace(/\s+/g,' ').trim();
 const label=s=>normal(s).replace(/[↗→↓↑←]/g,'').trim();
 const escape=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
-function destination(href){try{const u=new URL(href,'https://roofkingco.com');return ['roofkingco.com','www.roofkingco.com','127.0.0.1'].includes(u.hostname)?u.pathname+u.hash:href;}catch{return href;}}
+function destination(href){try{const u=new URL(href,'https://www.roofkingco.com');return ['roofkingco.com','www.roofkingco.com','127.0.0.1'].includes(u.hostname)?u.pathname+u.hash:href;}catch{return href;}}
 const visible=($,node)=>{const copy=$(node).clone();copy.find('script,style,noscript,template,[aria-hidden=true]').remove();return normal(copy.text());};
 function paragraph($,record){
  const context=normal(record.paragraph_context);

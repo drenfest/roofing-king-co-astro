@@ -19,7 +19,7 @@ for(const review of featuredReviews){
   assert.equal(link.attr('href'),review.source.url);
   assert.ok(isExternalReviewSource(review.source),'Only external platform reviews are allowed.');
   assert.equal(link.attr('target'),'_blank');
-  assert.ok(new URL(link.attr('href'),'https://roofkingco.com').protocol==='https:','Review sources need a working published HTTPS destination.');
+  assert.ok(new URL(link.attr('href'),'https://www.roofkingco.com').protocol==='https:','Review sources need a working published HTTPS destination.');
   assert.equal(card.find('.rk-stars[aria-label]').length,review.rating?1:0,'Do not invent individual star scores.');
   assert.ok(card.find('p').text().includes(review.description),'Keep the verified excerpt intact.');
 }

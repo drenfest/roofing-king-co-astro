@@ -25,7 +25,7 @@ tar -xzf "$archive" -C "$release" --no-same-owner
 grep -qx 'Allow: /' "$release/robots.txt" || { echo "Public crawl access missing" >&2; exit 1; }
 # Production releases must never accept a staging artifact. The build performs
 # full page/header/sitemap regression checks before packaging this marker.
-/usr/bin/node -e 'const p=JSON.parse(require("fs").readFileSync(process.argv[1],"utf8"));if(p.environment!=="production"||p.canonicalOrigin!=="https://roofkingco.com")throw Error("Refusing a non-production indexing artifact")' "$release/build-policy.json"
+/usr/bin/node -e 'const p=JSON.parse(require("fs").readFileSync(process.argv[1],"utf8"));if(p.environment!=="production"||p.canonicalOrigin!=="https://www.roofkingco.com")throw Error("Refusing a non-production indexing artifact")' "$release/build-policy.json"
 grep -q '<meta name="robots" content="index, follow"' "$release/index.html" || { echo "Production homepage is not index eligible" >&2; exit 1; }
 [[ ! -e "$release/wp-config.php" && ! -d "$release/node_modules" && ! -d "$release/src" ]] || { echo "Unexpected runtime or source files" >&2; exit 1; }
 [[ -z "$(find "$release" -type l -print -quit)" ]] || { echo "Unexpected symlink in build" >&2; exit 1; }
