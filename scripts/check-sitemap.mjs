@@ -13,6 +13,7 @@ const xml=await fs.readFile('dist/sitemap.xml','utf8');
 assert.ok(xml.startsWith('<?xml version="1.0" encoding="UTF-8"?>'));
 const $=load(xml,{xmlMode:true});assert.equal($('urlset').attr('xmlns'),'http://www.sitemaps.org/schemas/sitemap/0.9');
 const urls=$('urlset>url>loc').map((_i,el)=>$(el).text()).get();assert.equal(urls.length,new Set(urls).size);
+assert.ok(urls.length && urls.every(url=>new URL(url).origin==='https://www.roofkingco.com'),'Every sitemap entry must use the indexed HTTPS www host.');
 const expected=[];
 for(const file of await htmlFiles('dist')){
  const page=load(await fs.readFile(file,'utf8'));const canonical=page('link[rel=canonical]').attr('href');
