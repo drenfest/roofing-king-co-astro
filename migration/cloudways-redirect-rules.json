@@ -6,7 +6,7 @@
   "canonicalOrigin": "https://www.roofkingco.com",
   "sourceRegistry": "migration/route-redirects.json",
   "ruleLimit": 25,
-  "aliasCount": 99,
+  "aliasCount": 100,
   "policy": "Apply these exact case-sensitive Source expressions as Cloudways application Web Rules, Permanent301, keeping the original query string, with no attached condition. The registry remains the destination authority. Preserve static Astro fallbacks for previews and Apache rules for compatible hosts; neither proves an HTTP redirect on the current Nginx stack.",
   "evidence": [
     "The deployed Nginx application served existing Apache redirects as HTTP200 meta-refresh fallbacks on November29.",
@@ -20,7 +20,8 @@
     "December3 offline extension adds only24 source-backed aliases from legacy-404-redirect-proposals.json. Four unsupported paths remain outside every rule. Exact observed cursor IDs/page numbers are allowlisted; no arbitrary tag/archive catch-all is introduced.",
     "Legacy hail-damage taxonomy aliases target the Storm-Ready article from source post125, preserving old membership rather than matching the different current hail-damage tag by name.",
     "December 16 extension adds three undated article aliases that Google reported as 404 and that have exact same-slug canonical articles (the-5-step-roofing-process, post-storm-roof-inspection-checklist, should-i-go-with-gaf-shingles) by widening legacy-03, legacy-14 and legacy-11; rule count unchanged. The dated /blog/p.260814000/columbus-roof-damage-... alias remains 404 because no rule slot or Source length is available.",
-    "December 17 extension (Kevin-approved) adds 28 aliases Google reported as 404, rule count unchanged: legacy-22 sends retired project-gallery item URLs (ids 1257953-1257967 except 54/58, which keep exact legacy-23 targets) to /past-projects/; legacy-25 also sends /roofing-contractors-dublin-oh/ to /roofing-contractor-dublin-oh/; legacy-08 accepts the undated article forms; archive-02 adds /blog/d.2606/5/739377999/ and /blog/t.dublin-oh/. The live Cloudways set had already diverged from this record (conditioned trailing-slash and merged blog rules); the same four changes were applied to the corresponding live rules. /storm-damage-repair-dublin-oh/ and the dated columbus-roof-damage alias remain 404 for lack of a rule slot."
+    "December 17 extension (Kevin-approved) adds 28 aliases Google reported as 404, rule count unchanged: legacy-22 sends retired project-gallery item URLs (ids 1257953-1257967 except 54/58, which keep exact legacy-23 targets) to /past-projects/; legacy-25 also sends /roofing-contractors-dublin-oh/ to /roofing-contractor-dublin-oh/; legacy-08 accepts the undated article forms; archive-02 adds /blog/d.2606/5/739377999/ and /blog/t.dublin-oh/. The live Cloudways set had already diverged from this record (conditioned trailing-slash and merged blog rules); the same four changes were applied to the corresponding live rules. /storm-damage-repair-dublin-oh/ and the dated columbus-roof-damage alias remain 404 for lack of a rule slot.",
+    "December 17 (later): legacy-09 now also carries the GAF shingles article aliases, building /blog/gutters/ and /blog/gaf-roofing/ from Source captures (gaf- + roof + ing); the freed legacy-11 slot sends /storm-damage-repair-dublin-oh/ (a former ranking Dublin page) to /storm-damage-roof-repair-dublin-oh/. The same two changes were applied to the live rules."
   ],
   "rules": [
     {
@@ -130,13 +131,15 @@
       "id": "legacy-09",
       "status": 301,
       "keepOriginalQueryString": true,
-      "source": "^/blog/(?:p[.]250115002/(the-importance-of-gutters-for-your-columbus-home)|(?:p[.]250809000/)?(why-gutter-guard-installation-in-columbus-oh-is-a-good-idea))/?$",
-      "destination": "https://www.roofkingco.com/blog/gutters/$1$2/",
+      "source": "^/blog/(?:p[.]25(?:0115002|0809000|0409000)/)?(?:(the-importance-of-(gutters)-[a-z-]+home)|(why-(gutter)-guard-[a-z-]+i(s)-a-good-idea)|(should-i-go-with-(gaf-)sh(ing)les-[a-z-]+(roof)-[a-z]+))/?$",
+      "destination": "https://www.roofkingco.com/blog/$2$4$5$7$9$8/$1$3$6/",
       "condition": null,
       "aliases": [
         "/blog/p.250115002/the-importance-of-gutters-for-your-columbus-home/",
         "/blog/p.250809000/why-gutter-guard-installation-in-columbus-oh-is-a-good-idea/",
-        "/blog/why-gutter-guard-installation-in-columbus-oh-is-a-good-idea/"
+        "/blog/why-gutter-guard-installation-in-columbus-oh-is-a-good-idea/",
+        "/blog/p.250409000/should-i-go-with-gaf-shingles-for-my-roof-replacement/",
+        "/blog/should-i-go-with-gaf-shingles-for-my-roof-replacement/"
       ],
       "retainIncomingQuery": true
     },
@@ -144,12 +147,11 @@
       "id": "legacy-11",
       "status": 301,
       "keepOriginalQueryString": true,
-      "source": "^/blog/(?:p[.]250409000/)?should-i-go-with-gaf-shingles-for-my-roof-replacement/?$",
-      "destination": "https://www.roofkingco.com/blog/gaf-roofing/should-i-go-with-gaf-shingles-for-my-roof-replacement/",
+      "source": "^/storm-damage-repair-dublin-oh/?$",
+      "destination": "https://www.roofkingco.com/storm-damage-roof-repair-dublin-oh/",
       "condition": null,
       "aliases": [
-        "/blog/p.250409000/should-i-go-with-gaf-shingles-for-my-roof-replacement/",
-        "/blog/should-i-go-with-gaf-shingles-for-my-roof-replacement/"
+        "/storm-damage-repair-dublin-oh/"
       ],
       "retainIncomingQuery": true
     },

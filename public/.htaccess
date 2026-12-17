@@ -105,6 +105,7 @@ ErrorDocument 404 /404.html
   RewriteRule ^blog/replace-your-home-siding-in-columbus-with-expert-help/?$ /blog/roof-replacement/replace-your-home-siding-in-columbus-with-expert-help/ [R=301,L,NE]
   RewriteRule ^blog/d\.2606/5/739377999/?$ /tag/dublin-oh/ [R=301,L,NE]
   RewriteRule ^blog/t\.dublin-oh/?$ /tag/dublin-oh/ [R=301,L,NE]
+  RewriteRule ^storm-damage-repair-dublin-oh/?$ /storm-damage-roof-repair-dublin-oh/ [R=301,L,NE]
   # END BLOG REDIRECTS
   RewriteRule ^gallery/?$ /#projects [R=301,L,NE]
 </IfModule>
