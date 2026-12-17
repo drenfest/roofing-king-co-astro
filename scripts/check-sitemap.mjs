@@ -9,6 +9,7 @@ const marketingPaths=new Set(manifest.routes.map(route=>route.path));
 import { readBuildPolicy, robotsTxt } from './indexing-policy.mjs';
 import { pageLastmods } from './sitemap.mjs';
 const policy=await readBuildPolicy();
+assert.equal(site.url,'https://roofkingco.com','Sitemap entries must use the indexed non-www origin.');
 const xml=await fs.readFile('dist/sitemap.xml','utf8');
 assert.ok(xml.startsWith('<?xml version="1.0" encoding="UTF-8"?>'));
 const $=load(xml,{xmlMode:true});assert.equal($('urlset').attr('xmlns'),'http://www.sitemaps.org/schemas/sitemap/0.9');

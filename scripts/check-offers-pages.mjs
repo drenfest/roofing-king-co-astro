@@ -10,7 +10,7 @@ for(const path of paths){
  assert.equal($('h1').length,1,path);
  assert.equal($('[data-component=PageHero]').length,1,path);
  assert.equal($('.rk-imported-content,.rk-blog-single,.rk-blog-sidebar,.rk-blog-meta').length,0,path);
- assert.equal($('link[rel=canonical]').attr('href'),`https://www.roofkingco.com${path}`,path);
+ assert.equal($('link[rel=canonical]').attr('href'),`https://roofkingco.com${path}`,path);
  assertContactActions($);
  if(path!=='/offers/')assert.ok(hub(`main a[href="${path}"]`).length,path);
  if(path!=='/offers/' && path!=='/offers/gaf-system-plus/'){

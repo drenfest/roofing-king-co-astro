@@ -45,7 +45,7 @@ for(const product of Object.values(catalog)){
  assert.equal($('#product-comparison').length,0);
  assert.ok($('.rk-product-hero-logo[src="/media/brands/mule-hide.webp"]').length);
  assert.ok($('a[href="/commercial-roofing/"]').length);
- assert.equal($('link[rel=canonical]').attr('href'),'https://www.roofkingco.com'+product.detailPath);
+ assert.equal($('link[rel=canonical]').attr('href'),'https://roofkingco.com'+product.detailPath);
  assert.equal($('#specifications [data-manufacturer-data]').length,1);
  assert.equal($('#specifications .rk-manufacturer-table tbody tr').length,product.manufacturerData.options.length);
  assert.equal($('[data-companion]').length,set?.items.length||0);

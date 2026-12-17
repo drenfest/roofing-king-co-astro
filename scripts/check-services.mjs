@@ -19,7 +19,7 @@ for(const [path,data] of Object.entries(pages)){
   assert.equal($('main').length,1,'Single main landmark on '+path);
   assert.equal($('h1').length,1);
   assert.equal(clean($('.rk-home-hero h1,.rk-landing-hero h1').text()),placements[path]?.hero?.title || data.hero.title);
-  assert.equal($('link[rel=canonical]').attr('href'),'https://www.roofkingco.com'+path);
+  assert.equal($('link[rel=canonical]').attr('href'),'https://roofkingco.com'+path);
   assert.equal($('meta[name=robots]').attr('content'),robotsForPath(path,indexingBuild.environment));
   assertContactActions($);
   assert.equal($('dialog.rk-native-quote-dialog').length,1,'One modal host per page');
@@ -120,7 +120,7 @@ for(const [path,data] of Object.entries(editorial)){
  if(path==='/roofing/')continue; // Approved reference has its dedicated checks above.
  assert.equal($('h1').text(),data.title);
  assert.equal($('meta[name=description]').attr('content'),data.description);
- assert.equal($('link[rel=canonical]').attr('href'),'https://www.roofkingco.com'+(manifest.find(route=>route.path===path)?.canonicalPath||path),'Canonical follows the route manifest: '+path);
+ assert.equal($('link[rel=canonical]').attr('href'),'https://roofkingco.com'+(manifest.find(route=>route.path===path)?.canonicalPath||path),'Canonical follows the route manifest: '+path);
  assert.ok(clean($('main').text()).split(/\s+/).length>=500,'No thin service landing: '+path);
  assert.equal($('.rk-landing-hero aside,.rk-landing-hero form').length,0);
  const hasChildren=data.opening.variant==='tabs'||data.family==='local'||manifest.some(r=>r.path!==path&&r.path.startsWith(path)&&!r.path.slice(path.length).replace(/\/$/,'').includes('/'));

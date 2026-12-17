@@ -18,8 +18,8 @@ for(const post of routes.posts){
  assert.ok(!post.canonicalPath.includes('/p.'));
  assert.deepEqual(post.term,chooseBlogTerm(post.categories,post.tags));
  const $=cheerio.load(await fs.readFile('dist'+post.canonicalPath+'index.html','utf8'));
- assert.equal($('link[rel=canonical]').length,1);assert.equal($('link[rel=canonical]').attr('href'),'https://www.roofkingco.com'+post.canonicalPath);
- assert.equal($('meta[property="og:url"]').attr('content'),'https://www.roofkingco.com'+post.canonicalPath);
+ assert.equal($('link[rel=canonical]').length,1);assert.equal($('link[rel=canonical]').attr('href'),'https://roofkingco.com'+post.canonicalPath);
+ assert.equal($('meta[property="og:url"]').attr('content'),'https://roofkingco.com'+post.canonicalPath);
  assert.equal($('h1').length,1);assert.equal($('h1').text(),post.title);assert.equal($('[data-component=BlogNavigation]').length,1);
  assert.equal($('meta[http-equiv=refresh]').length,0);assert.ok($('main').text().length>1500);
  const taxonomy=$('[data-article-taxonomy]');assert.equal(taxonomy.length,post.categories.length+post.tags.length>0?1:0,'No empty taxonomy section: '+post.canonicalPath);
@@ -43,7 +43,7 @@ for(const file of await htmlFiles('dist')){
  for(const link of $('a[href],area[href]').toArray())assert.equal($(link).attr('href'),canonicalBlogLink($(link).attr('href')),file+' has an outdated internal article link');
 }
 const [old,target]=Object.entries(map)[0];assert.equal(canonicalBlogLink(old+'?utm_source=test#details'),target+'?utm_source=test#details');
-assert.equal(canonicalBlogLink('https://www.roofkingco.com'+old),'https://www.roofkingco.com'+target);
+assert.equal(canonicalBlogLink('https://www.roofkingco.com'+old),'https://roofkingco.com'+target);
 assert.equal(canonicalBlogLink('https://example.com'+old),'https://example.com'+old);
 assert.equal(canonicalBlogLink('//example.com'+old),'//example.com'+old);
 console.log(`21 single-canonical articles, ${Object.keys(map).length} direct redirects, category/tag fallback policy, query/hash preservation and all rendered internal article links passed.`);

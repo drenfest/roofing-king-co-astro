@@ -44,7 +44,7 @@ const remoteSitemap=load(await(await get('/sitemap.xml')).text(),{xmlMode:true})
 // Every canonical HTML page's public indexing metadata is checked above; robots.txt
 // controls crawling and its contents remain checked independently below.
 const robotsResponse=await get('/robots.txt');
-const robots=await robotsResponse.text();assert.match(robots,/^User-agent: \*\nAllow: \/$/m);assert.doesNotMatch(robots,/^Disallow: \/\s*$/m);assert.match(robots,/Sitemap: https:\/\/www\.roofkingco\.com\/sitemap\.xml/);
+const robots=await robotsResponse.text();assert.match(robots,/^User-agent: \*\nAllow: \/$/m);assert.doesNotMatch(robots,/^Disallow: \/\s*$/m);assert.match(robots,/Sitemap: https:\/\/roofkingco\.com\/sitemap\.xml/);
 const home=load(await fs.readFile('dist/index.html','utf8'));
 const stylesheet=home('link[rel=stylesheet]').toArray().map(el=>home(el).attr('href')).find(href=>href?.startsWith('/'));
 const assets=[stylesheet,home('script[type=module][src]').first().attr('src'),home('header img').first().attr('src')].filter(href=>href?.startsWith('/'));
