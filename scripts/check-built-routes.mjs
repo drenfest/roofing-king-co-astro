@@ -1,3 +1,4 @@
+import {apacheRules} from './apache-redirects.mjs';
 import fs from 'node:fs/promises';
 import * as cheerio from 'cheerio';
 import {assertCloudwaysRedirectRules} from './cloudways-redirects.mjs';
@@ -6,7 +7,8 @@ const {routes}=JSON.parse(await fs.readFile('migration/route-manifest.json','utf
 const failures=[];const missingAssets=new Set();const brokenLinks=new Set();
 const paths=new Set(routes.map(r=>r.path));
 const redirects=JSON.parse(await fs.readFile('migration/route-redirects.json','utf8'));
-const apache=await fs.readFile('dist/.htaccess','utf8');
+// Host and directory normalization depend on Apache conditions, unlike exact aliases.
+const apache=apacheRules(false);
 const permanentRules=apache.split('\n').map(line=>line.trim().match(/^RewriteRule (\S+) (\S+) \[R=301,L,NE\]$/)).filter(Boolean);
 for(const [alias,destination]of Object.entries(redirects)){
  const targetPath=destination.split(/[?#]/)[0];
