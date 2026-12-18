@@ -88,7 +88,7 @@ if [[ -d "$private" ]]; then
   if ! cmp -s "$recovery/before" "$recovery/after"; then
     crontab -l > "$recovery/current"
     cmp -s "$recovery/before" "$recovery/current" || { echo 'Scheduled jobs changed during deployment' >&2; exit 1; }
-    crontab "$recovery/after"
+    crontab - < "$recovery/after"
     crontab -l > "$recovery/verified"
     cmp -s "$recovery/after" "$recovery/verified" || { echo 'Scheduled job verification failed' >&2; exit 1; }
   fi
