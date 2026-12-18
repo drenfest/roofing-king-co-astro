@@ -83,5 +83,5 @@ assert.equal(inventory.records.filter(r=>r.disposition==='gallery').length,77);
 assert.equal(inventory.records.filter(r=>r.disposition==='duplicate').length,9);
 assert.equal(inventory.records.filter(r=>r.disposition==='non-photographic').length,12);
 const redirect=await fs.readFile('dist/gallery/index.html','utf8');assert.match(redirect,/http-equiv="refresh" content="0;url=\/#projects"/);
-assert.match(await fs.readFile('public/.htaccess','utf8'),/RewriteRule \^gallery\/\?\$ \/#projects \[R=301,L,NE\]/);
+assert.ok((await fs.readFile('dist/.htaccess','utf8')).includes('RewriteRule ^gallery/?$ https://www.roofkingco.com/#projects [R=301,L,NE]'));
 console.log(`${library.items.length} optimized gallery photos; all 98 supplied image files accounted for, reference labels, no enlargement, stripped metadata, topic galleries, paging and approved redirect passed.`);

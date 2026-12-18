@@ -13,6 +13,7 @@ export default defineConfig({
   output: 'static',
   trailingSlash: 'always',
   outDir: process.env.SITE_BUILD_OUTPUT || undefined,
-  redirects,
+  // A native calculator preview still owns this route. Apache handles its public 301.
+  redirects: Object.fromEntries(Object.entries(redirects).filter(([from])=>from!=='/roof-calculator/')),
   integrations: [svelte(),internalLinks(),htmlAttributes(),structuredData(),indexingPolicy(),sitemap(),contextOutput()],
 });

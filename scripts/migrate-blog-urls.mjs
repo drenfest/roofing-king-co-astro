@@ -36,11 +36,6 @@ manifest.routes=[...original,...newRoutes].sort((a,b)=>a.path.localeCompare(b.pa
 await save('migration/route-manifest.json',manifest);await save('migration/route-redirects.json',redirects);
 await save('src/data/blog-url-map.json',aliases);
 await save('src/data/blog-routes.json',{policy:'First assigned category; otherwise first assigned tag, in original exported order. If neither exists, retain the existing clean article URL. One canonical per article; every existing alias redirects directly.',posts});
-const accessFile='public/.htaccess';let access=await fs.readFile(accessFile,'utf8');
-access=access.replace(/\n  # BEGIN BLOG REDIRECTS[\s\S]*?  # END BLOG REDIRECTS\n/g,'\n');
-const escape=value=>value.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
-const rules=Object.entries(aliases).map(([from,to])=>`  RewriteRule ^${escape(from.slice(1,-1))}/?$ ${to} [R=301,L,NE]`).join('\n');
-access=access.replace('  RewriteEngine On','  RewriteEngine On\n  # BEGIN BLOG REDIRECTS\n'+rules+'\n  # END BLOG REDIRECTS');await fs.writeFile(accessFile,access);
 // Persist canonical destinations in authored UI data as well as the HTML link guard.
 function rewrite(value){if(typeof value==='string')return aliases[value]||value;if(Array.isArray(value))return value.map(rewrite);if(value&&typeof value==='object')return Object.fromEntries(Object.entries(value).map(([k,v])=>[k,rewrite(v)]));return value;}
 for(const name of ['home','featured-articles','blog-hubs','blog-index','blog-archives','service-editorial','service-copy','service-overrides','service-pages']){

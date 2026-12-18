@@ -30,9 +30,6 @@ for (const environment of ['production', 'staging']) {
     ...['authz_core', 'authz_host', 'headers', 'rewrite', 'mime', 'dir'].map(name => `LoadModule ${name}_module modules/mod_${name}.so`),
     'TypesConfig conf/mime.types', `DocumentRoot ${quote(root)}`, '<Directory />', '  Require all denied', '</Directory>',
     `<Directory ${quote(root)}>`, '  AllowOverride All', '  Require all granted', '</Directory>',
-    // The fixture tests real Apache metadata/header behavior. It must never
-    // expose PHP source or pretend to implement the private production backend.
-    '<LocationMatch "^/hud(?:/|$)">', '  Require all denied', '</LocationMatch>'
   ];
   await fs.writeFile(config, lines.join('\n') + '\n');
   const syntax = spawnSync(apache, ['-f', config, '-t'], { encoding: 'utf8', windowsHide: true });
@@ -52,7 +49,7 @@ for (const environment of ['production', 'staging']) {
       assert.equal(response.status, 200, route);
       const $ = load(await response.text());
       assert.equal($('meta[name=robots]').attr('content'), 'index, follow', route);
-      assert.equal(response.headers.get('x-robots-tag'), null, route + ': only HUD may send noindex headers');
+      assert.equal(response.headers.get('x-robots-tag'), null, route + ': unexpected noindex header');
       checked.push({ route, status: response.status, robots: $('meta[name=robots]').attr('content'), xRobotsTag: response.headers.get('x-robots-tag') });
     }
     const missing = await fetch(origin + '/not-a-real-roof-king-page/', { signal: AbortSignal.timeout(5000) });
@@ -62,12 +59,12 @@ for (const environment of ['production', 'staging']) {
     assert.equal(alias.status, 301);
     assert.equal(new URL(alias.headers.get('location'), origin).hash, '#projects');
     const hud = await fetch(origin + '/hud/', { signal: AbortSignal.timeout(5000) });
-    assert.equal(hud.status, 403, 'The PHP-disabled fixture must deny HUD access rather than expose source');
+    assert.equal(hud.status, 404, 'Retired route must be absent');
     await hud.body?.cancel();
-    summaries.push({ environment, apacheSyntax: 'passed', checked, missingStatus: 404, retainedGalleryRedirect: 301, fixtureHudStatus: 403, phpExecution: 'disabled in local fixture' });
+    summaries.push({ environment, apacheSyntax: 'passed', checked, missingStatus: 404, retainedGalleryRedirect: 301, retiredRouteStatus: hud.status });
   } finally {
     if (child.exitCode === null) { const exited = new Promise(resolve => child.once('exit', resolve)); child.kill(); await exited; }
   }
 }
 await fs.writeFile(path.join(builds, 'http-results.json'), JSON.stringify(summaries, null, 2));
-console.log(`Real loopback Apache checks passed for both builds: public/staging headers, metadata, HUD fixture denial, 404s and retained redirects. Evidence: ${builds}`);
+console.log(`Real loopback Apache checks passed for both builds: public/staging headers, metadata, retired route, 404s and retained redirects. Evidence: ${builds}`);

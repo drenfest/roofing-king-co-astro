@@ -4,110 +4,17 @@ Options -Indexes
 ErrorDocument 404 /404.html
 <IfModule mod_rewrite.c>
   RewriteEngine On
-  # BEGIN LEGACY URL RECOVERY
-  RewriteRule ^Home/?$ / [R=301,L,NE]
-  RewriteRule ^home/?$ / [R=301,L,NE]
-  RewriteRule ^home\.htm/?$ / [R=301,L,NE]
-  RewriteRule ^Home\.htm/?$ / [R=301,L,NE]
-  RewriteRule ^project-gallery/?$ /past-projects/ [R=301,L,NE]
-  RewriteRule ^project-gallery/1257954/?$ /past-projects/project/1706301/ [R=301,L,NE]
-  RewriteRule ^project-gallery/roofing-columbus-oh-village-dr-1257958/?$ /past-projects/project/1706305/ [R=301,L,NE]
-  RewriteRule ^project-gallery/roofing-columbus-oh-edenburgh-dr-s-1257954/?$ /past-projects/project/1706301/ [R=301,L,NE]
-  RewriteRule ^project-gallery/roofing-london-ohio-thames-ct-1257967/www\.roofkingco\.com/roofing/?$ /roofing/ [R=301,L,NE]
-  # END LEGACY URL RECOVERY
-  # BEGIN BLOG REDIRECTS
-  RewriteRule ^blog/best-roofing-contractors-dublin-oh-what-homeowners-should-know-before-hiring-a/?$ /blog/roofing/best-roofing-contractors-dublin-oh-what-homeowners-should-know-before-hiring-a/ [R=301,L,NE]
-  RewriteRule ^blog/p\.260622000/best-roofing-contractors-dublin-oh-what-homeowners-should-know-before-hiring-a/?$ /blog/roofing/best-roofing-contractors-dublin-oh-what-homeowners-should-know-before-hiring-a/ [R=301,L,NE]
-  RewriteRule ^blog/columbus-roofs-face-wind-gusts-over-40-mph-during-fall-stormsenough-to-lift/?$ /blog/roofing/columbus-roofs-face-wind-gusts-over-40-mph-during-fall-stormsenough-to-lift/ [R=301,L,NE]
-  RewriteRule ^blog/p\.251029000/columbus-roofs-face-wind-gusts-over-40-mph-during-fall-stormsenough-to-lift/?$ /blog/roofing/columbus-roofs-face-wind-gusts-over-40-mph-during-fall-stormsenough-to-lift/ [R=301,L,NE]
-  RewriteRule ^blog/from-hail-to-high-winds-how-to-spot-hidden-roof-damage-after-ohios-late-summer/?$ /blog/roofing/from-hail-to-high-winds-how-to-spot-hidden-roof-damage-after-ohios-late-summer/ [R=301,L,NE]
-  RewriteRule ^blog/p\.251008000/from-hail-to-high-winds-how-to-spot-hidden-roof-damage-after-ohios-late-summer/?$ /blog/roofing/from-hail-to-high-winds-how-to-spot-hidden-roof-damage-after-ohios-late-summer/ [R=301,L,NE]
-  RewriteRule ^blog/how-long-does-a-roof-last-in-dublin-oh/?$ /blog/roof-replacement/how-long-does-a-roof-last-in-dublin-oh/ [R=301,L,NE]
-  RewriteRule ^blog/p\.260624002/how-long-does-a-roof-last-in-dublin-oh/?$ /blog/roof-replacement/how-long-does-a-roof-last-in-dublin-oh/ [R=301,L,NE]
-  RewriteRule ^blog/how-much-does-a-roof-replacement-cost-in-dublin-oh/?$ /blog/roof-replacement/how-much-does-a-roof-replacement-cost-in-dublin-oh/ [R=301,L,NE]
-  RewriteRule ^blog/p\.260624003/how-much-does-a-roof-replacement-cost-in-dublin-oh/?$ /blog/roof-replacement/how-much-does-a-roof-replacement-cost-in-dublin-oh/ [R=301,L,NE]
-  RewriteRule ^blog/how-much-does-roof-repair-cost-in-dublin-oh/?$ /blog/roof-repair/how-much-does-roof-repair-cost-in-dublin-oh/ [R=301,L,NE]
-  RewriteRule ^blog/p\.260624001/how-much-does-roof-repair-cost-in-dublin-oh/?$ /blog/roof-repair/how-much-does-roof-repair-cost-in-dublin-oh/ [R=301,L,NE]
-  RewriteRule ^blog/p\.250115000/replacing-your-roof-in-columbus-why-hiring-experts-is-the-best-choice/?$ /blog/roof-replacement/replacing-your-roof-in-columbus-why-hiring-experts-is-the-best-choice/ [R=301,L,NE]
-  RewriteRule ^blog/p\.250115001/replace-your-home-siding-in-columbus-with-expert-help/?$ /blog/roof-replacement/replace-your-home-siding-in-columbus-with-expert-help/ [R=301,L,NE]
-  RewriteRule ^blog/p\.250115002/the-importance-of-gutters-for-your-columbus-home/?$ /blog/gutters/the-importance-of-gutters-for-your-columbus-home/ [R=301,L,NE]
-  RewriteRule ^blog/post-storm-roof-inspection-checklist-what-to-do-before-calling-insurance/?$ /blog/roofing/post-storm-roof-inspection-checklist-what-to-do-before-calling-insurance/ [R=301,L,NE]
-  RewriteRule ^blog/should-i-go-with-gaf-shingles-for-my-roof-replacement/?$ /blog/gaf-roofing/should-i-go-with-gaf-shingles-for-my-roof-replacement/ [R=301,L,NE]
-  RewriteRule ^blog/the-5-step-roofing-process/?$ /blog/roofing/the-5-step-roofing-process/ [R=301,L,NE]
-  RewriteRule ^blog/p\.250321000/the-5-step-roofing-process/?$ /blog/roofing/the-5-step-roofing-process/ [R=301,L,NE]
-  RewriteRule ^blog/p\.250409000/should-i-go-with-gaf-shingles-for-my-roof-replacement/?$ /blog/gaf-roofing/should-i-go-with-gaf-shingles-for-my-roof-replacement/ [R=301,L,NE]
-  RewriteRule ^blog/p\.250520000/how-to-know-if-you-need-a-roof-repair-or-roof-replacement/?$ /blog/roof-repair/how-to-know-if-you-need-a-roof-repair-or-roof-replacement/ [R=301,L,NE]
-  RewriteRule ^blog/p\.250610000/how-to-spot-roof-damage-this-storm-season/?$ /blog/roofing/how-to-spot-roof-damage-this-storm-season/ [R=301,L,NE]
-  RewriteRule ^blog/p\.250702000/post-storm-roof-inspection-checklist-what-to-do-before-calling-insurance/?$ /blog/roofing/post-storm-roof-inspection-checklist-what-to-do-before-calling-insurance/ [R=301,L,NE]
-  RewriteRule ^blog/p\.250809000/why-gutter-guard-installation-in-columbus-oh-is-a-good-idea/?$ /blog/gutters/why-gutter-guard-installation-in-columbus-oh-is-a-good-idea/ [R=301,L,NE]
-  RewriteRule ^blog/p\.250901000/why-nows-the-time-to-schedule-christmas-light-installation/?$ /blog/seasonal/why-nows-the-time-to-schedule-christmas-light-installation/ [R=301,L,NE]
-  RewriteRule ^blog/p\.250917000/storm-ready-roofing-protecting-your-home-from-fall-winter-storms/?$ /blog/roofing/storm-ready-roofing-protecting-your-home-from-fall-winter-storms/ [R=301,L,NE]
-  RewriteRule ^blog/p\.251124000/winter-roofing-services-in-columbus-oh-what-homeowners-should-know/?$ /blog/roofing/winter-roofing-services-in-columbus-oh-what-homeowners-should-know/ [R=301,L,NE]
-  RewriteRule ^blog/winter-roofing-services-in-columbus-oh-what-homeowners-should-know/?$ /blog/roofing/winter-roofing-services-in-columbus-oh-what-homeowners-should-know/ [R=301,L,NE]
-  RewriteRule ^blog/p\.251204000/prevent-roof-damage-this-winter-with-ice-dam-removal-in-columbus-oh/?$ /blog/ice-dam-removal/prevent-roof-damage-this-winter-with-ice-dam-removal-in-columbus-oh/ [R=301,L,NE]
-  RewriteRule ^blog/prevent-roof-damage-this-winter-with-ice-dam-removal-in-columbus-oh/?$ /blog/ice-dam-removal/prevent-roof-damage-this-winter-with-ice-dam-removal-in-columbus-oh/ [R=301,L,NE]
-  RewriteRule ^blog/p\.260624000/signs-you-need-roof-repair-in-dublin-oh/?$ /blog/roof-repair/signs-you-need-roof-repair-in-dublin-oh/ [R=301,L,NE]
-  RewriteRule ^blog/signs-you-need-roof-repair-in-dublin-oh/?$ /blog/roof-repair/signs-you-need-roof-repair-in-dublin-oh/ [R=301,L,NE]
-  RewriteRule ^blog/how-to-know-if-you-need-a-roof-repair-or-roof-replacement/?$ /blog/roof-repair/how-to-know-if-you-need-a-roof-repair-or-roof-replacement/ [R=301,L,NE]
-  RewriteRule ^blog/why-nows-the-time-to-schedule-christmas-light-installation/?$ /blog/seasonal/why-nows-the-time-to-schedule-christmas-light-installation/ [R=301,L,NE]
-  RewriteRule ^blog/how-to-spot-roof-damage-this-storm-season/?$ /blog/roofing/how-to-spot-roof-damage-this-storm-season/ [R=301,L,NE]
-  RewriteRule ^blog/why-gutter-guard-installation-in-columbus-oh-is-a-good-idea/?$ /blog/gutters/why-gutter-guard-installation-in-columbus-oh-is-a-good-idea/ [R=301,L,NE]
-  RewriteRule ^blog/p\.260622000/roofing-contractors-dublin-oh-what-homeowners-should-know-before-hiring-a/?$ /blog/roofing/best-roofing-contractors-dublin-oh-what-homeowners-should-know-before-hiring-a/ [R=301,L,NE]
-  RewriteRule ^blog/t\.oh-roof-repair/?$ /blog/roof-repair/how-to-know-if-you-need-a-roof-repair-or-roof-replacement/ [R=301,L,NE]
-  RewriteRule ^blog/t\.roofing-contractors/?$ /blog/roofing/the-5-step-roofing-process/ [R=301,L,NE]
-  RewriteRule ^blog/t\.oh-roofer/2/oh-roofer-749590999/?$ /category/gaf-roofing/ [R=301,L,NE]
-  RewriteRule ^blog/t\.gaf-roofing-options/2/gaf-roofing-options-749590999/?$ /category/gaf-roofing/ [R=301,L,NE]
-  RewriteRule ^blog/t\.oh-roofer/?$ /category/gaf-roofing/ [R=301,L,NE]
-  RewriteRule ^blog/t\.gaf-roofing/?$ /category/gaf-roofing/ [R=301,L,NE]
-  RewriteRule ^blog/t\.gaf-roofing-options/?$ /category/gaf-roofing/ [R=301,L,NE]
-  RewriteRule ^blog/t\.roofing-process/2/roofing-process-749678999/?$ /blog/roofing/the-5-step-roofing-process/ [R=301,L,NE]
-  RewriteRule ^blog/t\.roofing-process/?$ /blog/roofing/the-5-step-roofing-process/ [R=301,L,NE]
-  RewriteRule ^blog/t\.roofing-company/?$ /blog/roofing/the-5-step-roofing-process/ [R=301,L,NE]
-  RewriteRule ^blog/d\.2606/7/739377999/?$ /tag/dublin-oh/ [R=301,L,NE]
-  RewriteRule ^blog/d\.2606/6/739377999/?$ /tag/dublin-oh/ [R=301,L,NE]
-  RewriteRule ^blog/t\.roofing/2/roofing-739377999/?$ /blog/roofing/best-roofing-contractors-dublin-oh-what-homeowners-should-know-before-hiring-a/ [R=301,L,NE]
-  RewriteRule ^blog/t\.signs-you-need-roof-repair-dublin-oh/2/signs-you-need-roof-repair-dublin-oh-739375999/?$ /blog/roof-repair/signs-you-need-roof-repair-in-dublin-oh/ [R=301,L,NE]
-  RewriteRule ^blog/d\.2606/4/739377999/?$ /tag/dublin-oh/ [R=301,L,NE]
-  RewriteRule ^blog/d\.2606/3/739377999/?$ /tag/dublin-oh/ [R=301,L,NE]
-  RewriteRule ^blog/a\.roof-king-restoration/2/9cb66b4c-4b58-4676-838a-9910d04a5010-739377999/?$ /blog/a.roof-king-restoration/ [R=301,L,NE]
-  RewriteRule ^blog/t\.how-much-does-roofing-cost-dublin-oh/2/how-much-does-roofing-cost-dublin-oh-739375998/?$ /blog/roof-repair/how-much-does-roof-repair-cost-in-dublin-oh/ [R=301,L,NE]
-  RewriteRule ^blog/c\.roofing-contractor-dublin-oh/2/roofing-contractor-dublin-oh-739377999/?$ /blog/c.roofing-contractor-dublin-oh/ [R=301,L,NE]
-  RewriteRule ^blog/t\.signs-you-need-roof-repair-dublin-oh/?$ /blog/roof-repair/signs-you-need-roof-repair-in-dublin-oh/ [R=301,L,NE]
-  RewriteRule ^blog/t\.how-much-does-roofing-cost-dublin-oh/?$ /blog/roof-repair/how-much-does-roof-repair-cost-in-dublin-oh/ [R=301,L,NE]
-  RewriteRule ^blog/t\.roofing/?$ /blog/roofing/best-roofing-contractors-dublin-oh-what-homeowners-should-know-before-hiring-a/ [R=301,L,NE]
-  RewriteRule ^blog/t\.hail-damage/2/hail-damage-749082999/?$ /blog/roofing/storm-ready-roofing-protecting-your-home-from-fall-winter-storms/ [R=301,L,NE]
-  RewriteRule ^blog/t\.hail-damage/?$ /blog/roofing/storm-ready-roofing-protecting-your-home-from-fall-winter-storms/ [R=301,L,NE]
-  RewriteRule ^project-gallery/1257953/?$ /past-projects/ [R=301,L,NE]
-  RewriteRule ^project-gallery/1257955/?$ /past-projects/ [R=301,L,NE]
-  RewriteRule ^project-gallery/1257956/?$ /past-projects/ [R=301,L,NE]
-  RewriteRule ^project-gallery/1257957/?$ /past-projects/ [R=301,L,NE]
-  RewriteRule ^project-gallery/1257959/?$ /past-projects/ [R=301,L,NE]
-  RewriteRule ^project-gallery/1257960/?$ /past-projects/ [R=301,L,NE]
-  RewriteRule ^project-gallery/1257961/?$ /past-projects/ [R=301,L,NE]
-  RewriteRule ^project-gallery/1257962/?$ /past-projects/ [R=301,L,NE]
-  RewriteRule ^project-gallery/1257963/?$ /past-projects/ [R=301,L,NE]
-  RewriteRule ^project-gallery/1257967/?$ /past-projects/ [R=301,L,NE]
-  RewriteRule ^project-gallery/gutters-roofing-siding-lewis-center-ohio-summerfield-dr-1257965/?$ /past-projects/ [R=301,L,NE]
-  RewriteRule ^project-gallery/roofing-storm-damage-grandview-heights-oh-timberman-rd-1257953/?$ /past-projects/ [R=301,L,NE]
-  RewriteRule ^project-gallery/roofing-liberty-township-ohio-colbrook-ct-1257963/?$ /past-projects/ [R=301,L,NE]
-  RewriteRule ^project-gallery/roofing-upper-arlington-oh-abbey-rd-1257955/?$ /past-projects/ [R=301,L,NE]
-  RewriteRule ^project-gallery/roofing-worthington-oh-bowerman-st-e-1257960/?$ /past-projects/ [R=301,L,NE]
-  RewriteRule ^project-gallery/roofing-columbus-oh-belden-rd-1257962/?$ /past-projects/ [R=301,L,NE]
-  RewriteRule ^project-gallery/roofing-columbus-oh-minerva-lake-rd-1257957/?$ /past-projects/ [R=301,L,NE]
-  RewriteRule ^project-gallery/roofing-whitehall-oh-elbern-ave-1257959/?$ /past-projects/ [R=301,L,NE]
-  RewriteRule ^project-gallery/roofing-storm-damage-grandview-heights-oh-haines-ave-1257961/?$ /past-projects/ [R=301,L,NE]
-  RewriteRule ^project-gallery/roofing-hilliard-oh-columbia-st-1257956/?$ /past-projects/ [R=301,L,NE]
-  RewriteRule ^project-gallery/roofing-siding-north-lima-ohio-country-manor-dr-1257964/?$ /past-projects/ [R=301,L,NE]
-  RewriteRule ^project-gallery/roofing-gutters-farmersville-ohio-s-clayton-rd-1257966/?$ /past-projects/ [R=301,L,NE]
-  RewriteRule ^project-gallery/roofing-london-ohio-thames-ct-1257967/?$ /past-projects/ [R=301,L,NE]
-  RewriteRule ^roofing-contractors-dublin-oh/?$ /roofing-contractor-dublin-oh/ [R=301,L,NE]
-  RewriteRule ^blog/replacing-your-roof-in-columbus-why-hiring-experts-is-the-best-choice/?$ /blog/roof-replacement/replacing-your-roof-in-columbus-why-hiring-experts-is-the-best-choice/ [R=301,L,NE]
-  RewriteRule ^blog/replace-your-home-siding-in-columbus-with-expert-help/?$ /blog/roof-replacement/replace-your-home-siding-in-columbus-with-expert-help/ [R=301,L,NE]
-  RewriteRule ^blog/d\.2606/5/739377999/?$ /tag/dublin-oh/ [R=301,L,NE]
-  RewriteRule ^blog/t\.dublin-oh/?$ /tag/dublin-oh/ [R=301,L,NE]
-  RewriteRule ^storm-damage-repair-dublin-oh/?$ /storm-damage-roof-repair-dublin-oh/ [R=301,L,NE]
-  # END BLOG REDIRECTS
-  RewriteRule ^gallery/?$ /#projects [R=301,L,NE]
+  # BUILD REDIRECTS
+
+  # Normalize real page directories before Apache can emit an internal HTTP URL.
+  RewriteCond %{HTTP_HOST} ^(?:www\.)?roofkingco\.com(?::[0-9]+)?$ [NC]
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteCond %{REQUEST_FILENAME}/index.html -f
+  RewriteRule ^([A-Za-z0-9._/-]+[^/])$ https://www.roofkingco.com%{REQUEST_URI}/ [R=301,L,NE]
+
+  # Only redirect known production hosts. TLS is terminated by Cloudways.
+  RewriteCond %{HTTP_HOST} ^roofkingco\.com(?::[0-9]+)?$ [NC]
+  RewriteRule ^ https://www.roofkingco.com%{REQUEST_URI} [R=301,L,NE]
 </IfModule>
 <IfModule mod_headers.c>
   <FilesMatch "^menu-thumbnails-[a-f0-9]{12}\.webp$">
@@ -115,7 +22,7 @@ ErrorDocument 404 /404.html
   </FilesMatch>
 </IfModule>
 # BEGIN INDEXING POLICY
-# No site-wide indexing restrictions. HUD policy lives in hud/.htaccess and PHP.
+# No site-wide indexing restrictions.
 # END INDEXING POLICY
 <FilesMatch "(^\.|^ai-context\.md$|\.php$)">
   Require all denied

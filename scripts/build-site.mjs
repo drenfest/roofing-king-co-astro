@@ -18,5 +18,4 @@ function run(args) {
 }
 run(['scripts/test-indexing-policy.mjs']);
 run(['node_modules/astro/bin/astro.mjs', 'build']);
-run(['scripts/build-hud.mjs']);
 run(['scripts/check-indexing.mjs', '--root', output, '--environment', environment]);

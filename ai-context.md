@@ -12,8 +12,6 @@ This is the entry point for extending the current Astro/Svelte site. Read AGENTS
 
 ## Architecture and content ownership
 
-The private Search Console HUD is a separate authenticated tool under `dashboard/`, built to `/hud/` with PHP session authentication on Cloudways. Read `dashboard/ai-context.md` and `migration/private-hud.md` before changing it. Its credentials, reporting snapshots and revision-specific Composer runtime stay outside the public directory. It is not a marketing route or sitemap page.
-
 | Work | Primary place to edit |
 | --- | --- |
 | Homepage | src/pages/index.astro, src/data/home.json, shared Home components and project-gallery data |
@@ -75,7 +73,7 @@ Use the commit Checks tab or a single bounded status query, for example `gh run 
 
 ## Publishing and external boundaries
 
-Builds have explicit production and staging profiles. Per the November 23 instruction, the authenticated HUD retains noindex; per the December 17 client approval, blog tag and category archives (/tag/*, /category/*) carry noindex, follow and are left out of the sitemap. All other generated HTML has no indexing restriction in either profile. Staging must remain local or use host authentication if published. The November 25 authorized release ec5c6b4 deployed this correction: public homepage and roofing responses were verified with index, follow and no X-Robots-Tag restriction, while the HUD retained noindex and authentication. Verify the current release marker before assuming later live parity. Custom quote delivery remains disconnected.
+Builds have explicit production and staging profiles. Per the December 17 client approval, blog tag and category archives (/tag/*, /category/*) carry noindex, follow and are left out of the sitemap. All other generated HTML has no indexing restriction in either profile. Staging must remain local or use host authentication if published. Verify the current release marker before assuming later live parity. Custom quote delivery remains disconnected.
 
 The November 29 repair replaces public preview forms with the existing Calendly/phone contact actions. It does not configure email/CRM delivery. Quote-only catalog schema describes page information rather than unsupported Product rich results. See migration/site-repair-2026-11-29.md for alert evidence and the December 6 vendor handoff dependencies; verify the live revision separately.
 
@@ -113,7 +111,6 @@ These counts describe local source records, not the deployed revision or deliver
 ### Child directories
 
 - [.github/](.github/ai-context.md)
-- [dashboard/](dashboard/ai-context.md)
 - [migration/](migration/ai-context.md)
 - [public/](public/ai-context.md)
 - [scripts/](scripts/ai-context.md)

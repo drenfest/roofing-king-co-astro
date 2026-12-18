@@ -35,7 +35,7 @@ function sendOnce(key: string, event: string, params: Params = {}) {
   once.add(key); track(event, params);
 }
 export function initAnalytics() {
-  if (state().rkAnalyticsReady || !hosts.has(location.hostname) || /^\/hud(?:\/|$)/i.test(location.pathname)) return;
+  if (state().rkAnalyticsReady || !hosts.has(location.hostname)) return;
   const config = JSON.parse(document.getElementById('rk-analytics-config')?.textContent || '{}');
   if (!config.enabled || !/^G-[A-Z0-9]+$/.test(config.measurementId)) return;
   state().dataLayer = state().dataLayer || [];

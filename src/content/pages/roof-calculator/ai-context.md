@@ -15,6 +15,8 @@ This directory retains a route/source record. Read the ownership block below bef
 
 Edit route identity/presentation separately from full source copy. Preserve topic IDs, source paragraphs, child destinations and the estimate placement. Use existing section/gallery/comparison data.
 
+This original permalink has an explicit redirect in migration/route-redirects.json. Keep its destination and query/hash behavior intact.
+
 Paths above are repository-relative, not relative to this deeply nested directory. Metadata is validated by src/content.config.ts and the route/URL checks.
 <!-- route-context:end -->
 

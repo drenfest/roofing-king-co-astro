@@ -23,11 +23,11 @@ assert.equal(analytics.safeUrl('https://example.com/person%40example.com'),'http
 assert.equal(analytics.safeUrl('mailto:private@example.com'),'');
 assert.equal(analytics.safeUrl(''),'','Direct traffic has no referrer');
 assert.equal(analytics.safeUrl('https://example.com/?utm_campaign=person%40example.com',true),'https://example.com/');
-for (const href of ['http://localhost:4321/','https://review.example.com/','https://www.roofkingco.com/hud/']) {
+for (const href of ['http://localhost:4321/','https://review.example.com/']) {
  const other=module('src/scripts/analytics.ts',{...globals,location:new URL(href),window:{}});other.initAnalytics();
 }
 const disabled=module('src/scripts/analytics.ts',{...globals,window:{},document:{...document,getElementById:()=>({textContent:'{"enabled":false}'})}});disabled.initAnalytics();
-assert.equal(appended.length,0,'Preview/HUD/nonproduction must not load Google');
+assert.equal(appended.length,0,'Preview/nonproduction must not load Google');
 analytics.initAnalytics();analytics.initAnalytics();
 assert.equal(appended.length,1,'Only one Google tag loader per page');
 const queue=window.dataLayer.map(args=>Array.from(args));

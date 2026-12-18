@@ -23,8 +23,6 @@ jobs:
           node-version: "24"
           cache: npm
       - run: npm ci
-      - name: Install pinned dashboard authentication dependencies
-        run: composer install --working-dir=dashboard/server --no-dev --prefer-dist --no-interaction --no-progress
       - name: Source & types
         id: foundation
         run: npm run verify -- --group foundation
@@ -67,9 +65,7 @@ jobs:
         run: node -e "require('node:fs').writeFileSync('dist/release.json', JSON.stringify({commit:process.env.GITHUB_SHA}) + '\n')"
       - name: Package static output
         run: |
-          node scripts/build-hud-history.mjs
           tar -czf "$RUNNER_TEMP/site.tar.gz" -C dist .
-          tar -czf "$RUNNER_TEMP/hud-runtime.tar.gz" -C dashboard/server vendor -C "$GITHUB_WORKSPACE/scripts" refresh-hud-data.mjs hud-data-loader.mjs hud-reporting-auth.mjs hud-refresh-publication.mjs refresh-hud-daily.sh refresh-hud-crawls.mjs -C "$GITHUB_WORKSPACE/tmp/hud-runtime" code-events.json
       - name: Deploy verified output over pinned SSH
         shell: bash
         env:
@@ -92,7 +88,6 @@ jobs:
           target="$DEPLOY_USER@$DEPLOY_HOST"
           ssh "${ssh_opts[@]}" "$target" "mkdir -p '$APP_ROOT/private_html/astro-deploy/incoming'"
           scp "${ssh_opts[@]}" "$RUNNER_TEMP/site.tar.gz" "$target:private_html/astro-deploy/incoming/$GITHUB_SHA.tar.gz"
-          scp "${ssh_opts[@]}" "$RUNNER_TEMP/hud-runtime.tar.gz" "$target:private_html/astro-deploy/incoming/$GITHUB_SHA-hud.tar.gz"
           scp "${ssh_opts[@]}" scripts/deploy-cloudways.sh "$target:private_html/astro-deploy/deploy-$GITHUB_SHA.sh"
           ssh "${ssh_opts[@]}" "$target" "bash '$APP_ROOT/private_html/astro-deploy/deploy-$GITHUB_SHA.sh' '$APP_ROOT' '$GITHUB_SHA'"
       - name: Check review site after deployment

@@ -31,22 +31,7 @@ grep -q '<meta name="robots" content="index, follow"' "$release/index.html" || {
 [[ -z "$(find "$release" -type l -print -quit)" ]] || { echo "Unexpected symlink in build" >&2; exit 1; }
 find "$release" -type d -exec chmod 755 {} +
 find "$release" -type f -exec chmod 644 {} +
-# Authentication dependencies live outside the public directory. Each release
-# references its own immutable runtime so public rollback also restores its code.
-hud_archive="$work/incoming/$release_id-hud.tar.gz"
-hud_runtime="$app_root/private_html/roof-king-hud/runtimes/$release_id"
-[[ -f "$hud_archive" && ! -e "$hud_runtime" ]] || { echo "Missing HUD runtime or existing release" >&2; exit 1; }
-while IFS= read -r entry; do
-  [[ "$entry" != */../* && ( "$entry" == vendor/* || "$entry" == refresh-hud-data.mjs || "$entry" == hud-data-loader.mjs || "$entry" == hud-reporting-auth.mjs || "$entry" == hud-refresh-publication.mjs || "$entry" == refresh-hud-daily.sh || "$entry" == refresh-hud-crawls.mjs || "$entry" == code-events.json ) ]] || { echo "Unsafe HUD archive member" >&2; exit 1; }
-done < <(tar -tzf "$hud_archive")
-mkdir -p "$hud_runtime"
-tar -xzf "$hud_archive" -C "$hud_runtime" --no-same-owner
-[[ -f "$hud_runtime/vendor/autoload.php" && -z "$(find "$hud_runtime" -type l -print -quit)" ]] || { echo "Invalid HUD runtime" >&2; exit 1; }
-for collector_file in refresh-hud-data.mjs hud-data-loader.mjs hud-reporting-auth.mjs hud-refresh-publication.mjs refresh-hud-daily.sh refresh-hud-crawls.mjs code-events.json; do
-  [[ -f "$hud_runtime/$collector_file" ]] || { echo "Incomplete HUD collector runtime" >&2; exit 1; }
-done
-find "$hud_runtime" -type d -exec chmod 750 {} +
-find "$hud_runtime" -type f -exec chmod 640 {} +
+[[ ! -e "$release/hud" ]] || { echo "Retired dashboard in release" >&2; exit 1; }
 # Preserve the ACME challenge directory used for certificate renewal.
 if [[ -d "$app_root/public_html/.well-known" ]]; then cp -a "$app_root/public_html/.well-known" "$release/"; fi
 stamp=$(date -u +%Y%m%dT%H%M%SZ)
@@ -77,8 +62,37 @@ mv -- "${incoming[@]}" "$app_root/public_html/"
 phase=done
 trap - EXIT
 printf '%s\n' "$release_id" > "$work/current-commit"
-cp "$hud_runtime/refresh-hud-daily.sh" "$app_root/private_html/roof-king-hud/refresh-hud-daily.sh.uploading"
-chmod 750 "$app_root/private_html/roof-king-hud/refresh-hud-daily.sh.uploading"
-mv "$app_root/private_html/roof-king-hud/refresh-hud-daily.sh.uploading" "$app_root/private_html/roof-king-hud/refresh-hud-daily.sh"
 printf '%s\n' "$previous" > "$work/previous-web-root"
+# Retire only this application's managed reporting job. Keep recovery data private.
+private="$app_root/private_html/roof-king-hud"
+if [[ -d "$private" ]]; then
+  [[ ! -L "$private" ]] || { echo "Unexpected private directory" >&2; exit 1; }
+  exec 8>"$private/refresh.lock"
+  flock -w 120 8
+  recovery=$(mktemp -d "$work/backups/retired-reporting-XXXXXXXX")
+  if ! LC_ALL=C crontab -l > "$recovery/before" 2>"$recovery/read-error"; then
+    grep -q '^no crontab for ' "$recovery/read-error" || { echo "Could not inspect scheduled jobs" >&2; exit 1; }
+  fi
+  awk '
+    /^# BEGIN ROOF KING HUD DAILY$/ { if (managed) exit 2; managed=1; next }
+    /^# END ROOF KING HUD DAILY$/ { if (!managed) exit 2; managed=0; next }
+    managed && /\/private_html\/roof-king-hud\/refresh-hud-daily[.]sh / {next}
+    managed && /^# Two UTC hours / {next}
+    {print}
+    END {if (managed) exit 2}
+  ' "$recovery/before" > "$recovery/after"
+  if grep -q 'refresh-hud-daily[.]sh' "$recovery/after"; then
+    echo 'Unrecognized reporting job, leaving crontab unchanged' >&2
+    exit 1
+  fi
+  if ! cmp -s "$recovery/before" "$recovery/after"; then
+    crontab -l > "$recovery/current"
+    cmp -s "$recovery/before" "$recovery/current" || { echo 'Scheduled jobs changed during deployment' >&2; exit 1; }
+    crontab "$recovery/after"
+    crontab -l > "$recovery/verified"
+    cmp -s "$recovery/after" "$recovery/verified" || { echo 'Scheduled job verification failed' >&2; exit 1; }
+  fi
+  mv -- "$private" "$recovery/reporting"
+  echo "Retired reporting runtime and verified scheduled job removal"
+fi
 printf 'Deployed %s; previous web root retained at %s\n' "$release_id" "$previous"

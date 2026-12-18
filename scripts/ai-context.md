@@ -1,20 +1,18 @@
 # scripts: authoring, validation and release tools
 
-HUD observability: build-hud-history.mjs creates private release metadata from six months of Git history and current route ownership maps. Shared source-file associations are qualified, not verified page edits or deployments. refresh-hud-crawls.mjs reads only the Roof King property's indexed URL observations using the dedicated read-only reporting credential, with 500 ms pacing, a 1,000-URL cap and 24-hour cache. A rejection stops collection without retry and preserves the previous private snapshot. The daily wrapper invokes it after a successful performance refresh; the protected PHP response merges both sources. These runtime modules and code-events.json deploy outside public_html.
-
-Fresh performance pulls use refresh-hud-data.mjs --include-fresh --lag-days 0. The daily wrapper now uses these flags. Keep Google's firstIncompleteDate in report metadata and mark every overlapping period partial; dataThrough must remain the latest returned date even when the requested end date is later. The server's reporting OAuth credential stays read-only.
-
 Normal builds use committed source/data/assets. Authoring, imports, downloads, regeneration and deployment are separate operations. Inspect inputs and side effects before running a script; do not execute an authoring command merely because its name sounds relevant. Preserve unrelated working-tree changes and source evidence.
 
 `check-service-photo-pairs.mjs` accepts both the original editorial batches and source-led `*-content-review-YYYY-MM-DD.json` records containing `pages[].photoReview`. A source-led record must include a source SHA-256 and exact reviewed image/heading/topic assignments matching the runtime gallery. It does not advance the original ten-page batch count. All routes still receive the same three-photo, topic coverage, intrinsic dimension, lazy responsive loading and 110 KB per-variant checks.
 
 ## Indexing build profiles
 
-`npm run build` and `npm run build:production` explicitly choose production. `npm run build:staging` writes to tmp/staging-site; unconfigured direct Astro builds are labeled staging. Per the November 23 instruction, only the authenticated HUD retains noindex in either profile. Staging is not protected by robots directives and must stay local or behind host authentication if published. Both profiles run policy fixtures and an artifact guard. Sitemap membership remains limited to registered self-canonical marketing routes, excluding tools, errors and redirects. `npm run test:indexing-builds` builds both profiles in unique tmp directories, rejects staging artifacts at the production gate and compares canonical/lead/phone configuration. Optional test-indexing-http.mjs exercises existing Apache on isolated loopback ports without PHP execution or outbound requests. No test command pushes or deploys.
+`npm run build` and `npm run build:production` explicitly choose production. `npm run build:staging` writes to tmp/staging-site; unconfigured direct Astro builds are labeled staging. Tag and category archives carry noindex, follow in both profiles. Staging is not protected by robots directives and must stay local or behind host authentication if published. Both profiles run policy fixtures and an artifact guard. Sitemap membership remains limited to registered self-canonical marketing routes, excluding tools, errors and redirects. `npm run test:indexing-builds` builds both profiles in unique tmp directories, rejects staging artifacts at the production gate and compares canonical/lead/phone configuration. Optional test-indexing-http.mjs exercises existing Apache on isolated loopback ports without PHP execution or outbound requests. No test command pushes or deploys.
+
+## Redirects
+
+The build inserts exact HTTPS redirects from migration/route-redirects.json into the public Apache template using apache-redirects.mjs. Check the built .htaccess and the live Location headers. Legacy Web Rules exports are historical.
 
 ## Safe daily commands
-
-`build-hud.mjs` builds only public interface code and the PHP entry point. `check-hud.mjs` runs authorization/token tests and an isolated HTTP fixture in GitHub. `refresh-hud-data.mjs` reads only the Roof King property and supports atomic `--publish` through hud-refresh-publication.mjs; hud-reporting-auth.mjs enforces the dedicated server credential's read-only scope. The private daily wrapper and idempotent cron installer are refresh-hud-daily.sh and install-hud-cron.sh. GitHub runs check-hud-refresh.mjs for publication failure preservation, restricted scopes, shell syntax and DST scheduling. No reporting configuration, data or collector module belongs in dist. See migration/private-hud.md for schedule, private storage, manual recovery and release boundaries.
 
 `internal-links.mjs` performs approved page-specific link enrichment using `src/data/internal-link-plan.json`. It is shared by dev middleware and a static build integration, runs before attribute/schema completion, and uses idempotent instruction IDs. Match exact paragraph context first; preserve text and inline formatting, never nest anchors, and retain image elements for image-link retargets. Missing/ambiguous placements fail the build rather than silently moving links. `check:internal-links` validates generated HTML; `node scripts/check-internal-links.mjs --local` is an optional targeted local diagnostic. Proposal provenance and preservation evidence are recorded in `migration/internal-links-review-2026-11-01.json`.
 
@@ -74,6 +72,7 @@ Parent guidance: [repository](../ai-context.md).
 
 ### Direct files
 
+- [apache-redirects.mjs](apache-redirects.mjs)
 - [apply-product-parents.mjs](apply-product-parents.mjs)
 - [apply-service-pdf.mjs](apply-service-pdf.mjs)
 - [audit-component-reuse.mjs](audit-component-reuse.mjs)
@@ -87,8 +86,6 @@ Parent guidance: [repository](../ai-context.md).
 - [build-blog-hubs.mjs](build-blog-hubs.mjs)
 - [build-coverage-map.mjs](build-coverage-map.mjs)
 - [build-featured-articles.mjs](build-featured-articles.mjs)
-- [build-hud-history.mjs](build-hud-history.mjs)
-- [build-hud.mjs](build-hud.mjs)
 - [build-menu-atlas.mjs](build-menu-atlas.mjs)
 - [build-roofing-hero-review.mjs](build-roofing-hero-review.mjs)
 - [build-service-review.mjs](build-service-review.mjs)
@@ -107,8 +104,6 @@ Parent guidance: [repository](../ai-context.md).
 - [check-gallery.mjs](check-gallery.mjs)
 - [check-homepage.mjs](check-homepage.mjs)
 - [check-html-attributes.mjs](check-html-attributes.mjs)
-- [check-hud-refresh.mjs](check-hud-refresh.mjs)
-- [check-hud.mjs](check-hud.mjs)
 - [check-indexing.mjs](check-indexing.mjs)
 - [check-internal-links.mjs](check-internal-links.mjs)
 - [check-location-hubs.mjs](check-location-hubs.mjs)
@@ -140,13 +135,9 @@ Parent guidance: [repository](../ai-context.md).
 - [go-live.mjs](go-live.mjs)
 - [group-trex-collections.mjs](group-trex-collections.mjs)
 - [html-attributes.mjs](html-attributes.mjs)
-- [hud-data-loader.mjs](hud-data-loader.mjs)
-- [hud-refresh-publication.mjs](hud-refresh-publication.mjs)
-- [hud-reporting-auth.mjs](hud-reporting-auth.mjs)
 - [import-mulehide-commercial.mjs](import-mulehide-commercial.mjs)
 - [import-wordpress.mjs](import-wordpress.mjs)
 - [indexing-policy.mjs](indexing-policy.mjs)
-- [install-hud-cron.sh](install-hud-cron.sh)
 - [internal-links.mjs](internal-links.mjs)
 - [migrate-blog-urls.mjs](migrate-blog-urls.mjs)
 - [optimize-company-media.mjs](optimize-company-media.mjs)
@@ -163,9 +154,6 @@ Parent guidance: [repository](../ai-context.md).
 - [prepare-manufacturer-media.mjs](prepare-manufacturer-media.mjs)
 - [prepare-product-color-previews.mjs](prepare-product-color-previews.mjs)
 - [prepare-service-comparisons.mjs](prepare-service-comparisons.mjs)
-- [refresh-hud-crawls.mjs](refresh-hud-crawls.mjs)
-- [refresh-hud-daily.sh](refresh-hud-daily.sh)
-- [refresh-hud-data.mjs](refresh-hud-data.mjs)
 - [review-service-pages.mjs](review-service-pages.mjs)
 - [sitemap.mjs](sitemap.mjs)
 - [structured-data.mjs](structured-data.mjs)

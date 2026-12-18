@@ -1,3 +1,4 @@
+import {apacheRules,origin} from './apache-redirects.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 
@@ -10,7 +11,7 @@ function evaluate(rules,input,origin){
   const match=request.pathname.match(new RegExp(rule.source));
   return match?[{rule,match}]:[];
  });
- assert.ok(matches.length<=1,'Overlapping Cloudways redirect rules: '+request.pathname);
+ assert.ok(matches.length<=1,'Overlapping Apache redirect rules: '+request.pathname);
  if(!matches.length)return null;
  const {rule,match}=matches[0];
  const target=new URL(rule.destination.replace(/\$(is_args|args|[1-9])/g,(_capture,name)=>name==='is_args'?(request.search?'?':''):name==='args'?request.search.slice(1):match[Number(name)]||''));
@@ -18,41 +19,23 @@ function evaluate(rules,input,origin){
  return {status:rule.status,url:target.href};
 }
 
-// This source fixture protects exact coverage and targets. Actual Cloudways
-// interpretation and HTTP status are independently checked after deployment.
+// Check the same generated rules that Apache will receive.
 export async function assertCloudwaysRedirectRules(){
- const [config,redirects,manifest]=await Promise.all([readJson('migration/cloudways-redirect-rules.json'),readJson('migration/route-redirects.json'),readJson('migration/route-manifest.json')]);
- assert.equal(config.applicationId,6519803);assert.equal(config.serverId,1269393);
- assert.equal(config.canonicalOrigin,'https://www.roofkingco.com');
- assert.equal(config.sourceMaxLength,200,'Keep the observed Cloudways Source limit explicit');
- assert.deepEqual(config.allowedSlashNormalizationPaths,['/home.htm','/Home.htm'],'Only the two observed legacy filename paths may normalize their final slash');
- for(const path of config.allowedSlashNormalizationPaths)assert.equal(redirects[path+'/'],'/','Legacy filename normalization must retain its homepage equivalent');
- assert.ok(config.rules.length<=25,'Cloudways permits at most 25 redirect/rewrite rules per application');
- assert.equal(config.aliasCount,Object.keys(redirects).length,'Update the Cloudways rule record with the redirect registry');
- const recorded=config.rules.flatMap(rule=>rule.aliases);
- assert.equal(new Set(recorded).size,recorded.length,'Each alias belongs to one Cloudways rule');
- assert.deepEqual([...recorded].sort(),Object.keys(redirects).sort(),'Cloudways rules must cover every registered alias');
- for(const rule of config.rules){
-  assert.equal(rule.status,301,rule.id);assert.equal(rule.retainIncomingQuery,true,rule.id);
-  if(rule.aliases.length===1&&rule.aliases[0]==='/gallery/'){
-   assert.equal(rule.keepOriginalQueryString,false,'Preserve gallery queries explicitly before the fragment');
-   assert.equal(rule.destination,config.canonicalOrigin+'/$is_args$args#projects','Nginx automatic query appending puts gallery parameters inside the fragment');
-  }else assert.equal(rule.keepOriginalQueryString,true,rule.id);
-  assert.equal(rule.condition,null,'Put captures directly in Source; wildcard Source overwrites condition captures');
-  assert.ok(rule.source.startsWith('^/')&&rule.source.endsWith('$'),'Anchor the entire alias path: '+rule.id);
-  assert.ok(rule.source.length<=config.sourceMaxLength,'Cloudways Source cannot exceed 200 characters: '+rule.id);
-  assert.ok(!rule.source.includes('\\'),'Cloudways rejects backslashes; use [.] for literal dots: '+rule.id);
-  assert.ok(rule.destination.startsWith(config.canonicalOrigin+'/'),'Use the canonical HTTPS origin: '+rule.id);
-  const permitted=rule.aliases.length===1&&rule.aliases[0]==='/gallery/'?/\$(?:is_args|args)/g:/\$[1-9]/g;
-  assert.ok(!rule.destination.replace(permitted,'').includes('$'),'Only reviewed Source captures or gallery query variables are permitted: '+rule.id);
- }
+ const [redirects,manifest]=await Promise.all([readJson('migration/route-redirects.json'),readJson('migration/route-manifest.json')]);
+ const rules=apacheRules(false).split('\n').map(line=>{
+   const [,pattern,destination]=line.trim().split(' ');
+   return {source:'^/'+pattern.slice(1),destination,status:301,keepOriginalQueryString:true};
+ });
+ const config={canonicalOrigin:origin,rules,allowedSlashNormalizationPaths:['/home.htm','/Home.htm']};
+ const built=await fs.readFile('dist/.htaccess','utf8');
+ assert.ok(built.includes(apacheRules()),'The complete redirect registry must ship in the Apache build');
  let positiveCases=0;
  const queries=['','?utm_source=legacy-check&campaign=a%2Fb%20c&empty=&x=1&x=2'];
  for(const [alias,destination]of Object.entries(redirects)){
   assert.ok(manifest.routes.some(route=>route.path===destination.split(/[?#]/)[0]&&route.canonicalPath===route.path),'Direct canonical redirect target: '+alias);
   for(const pathname of [alias,alias.slice(0,-1)])for(const origin of [config.canonicalOrigin,'https://roofkingco.com','http://www.roofkingco.com','http://roofkingco.com'])for(const query of queries){
    const expected=new URL(destination,config.canonicalOrigin);expected.search=query;
-   assert.deepEqual(evaluate(config.rules,origin+pathname+query,config.canonicalOrigin),{status:301,url:expected.href},'Cloudways alias target: '+pathname+query);
+   assert.deepEqual(evaluate(config.rules,origin+pathname+query,config.canonicalOrigin),{status:301,url:expected.href},'Apache alias target: '+pathname+query);
    positiveCases++;
   }
  }

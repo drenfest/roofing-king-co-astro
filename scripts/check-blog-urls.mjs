@@ -8,7 +8,7 @@ const archives=JSON.parse(await fs.readFile('src/data/blog-archives.json','utf8'
 const routes=JSON.parse(await fs.readFile('src/data/blog-routes.json','utf8'));
 const map=JSON.parse(await fs.readFile('src/data/blog-url-map.json','utf8'));
 const redirects=JSON.parse(await fs.readFile('migration/route-redirects.json','utf8'));
-const apache=await fs.readFile('public/.htaccess','utf8');
+const apache=await fs.readFile('dist/.htaccess','utf8');
 const apacheRules=apache.split('\n').map(line=>line.trim().match(/^RewriteRule (\S+) (\S+) \[R=301,L,NE\]$/)).filter(Boolean);
 assert.deepEqual(chooseBlogTerm(['Roof Repair','Roofing'],['Dublin, OH']),{kind:'category',name:'Roof Repair',slug:'roof-repair'});
 assert.deepEqual(chooseBlogTerm([],['Wind Damage','Columbus, OH']),{kind:'tag',name:'Wind Damage',slug:'wind-damage'});
@@ -35,7 +35,7 @@ for(const post of routes.posts){
  for(const alias of post.aliases){
   assert.equal(map[alias],post.canonicalPath);assert.equal(redirects[alias],post.canonicalPath);assert.ok(!map[post.canonicalPath],'No redirect chain');
   const fallback=cheerio.load(await fs.readFile('dist'+alias+'index.html','utf8'));assert.ok(fallback('meta[http-equiv=refresh]').attr('content').endsWith('url='+post.canonicalPath));
-  assert.ok(apacheRules.some(rule=>new RegExp(rule[1]).test(alias.slice(1))&&rule[2]===post.canonicalPath),'Apache 301 '+alias);
+  assert.ok(apacheRules.some(rule=>new RegExp(rule[1]).test(alias.slice(1))&&rule[2]==='https://www.roofkingco.com'+post.canonicalPath),'Apache 301 '+alias);
  }
 }
 for(const file of await htmlFiles('dist')){

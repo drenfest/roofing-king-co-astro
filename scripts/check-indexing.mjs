@@ -4,7 +4,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { load } from 'cheerio';
 import { htmlFiles } from './html-attributes.mjs';
-import { indexingBlock, indexingHeaders, isPublicPath, publicRobots, protectedRobots, readBuildPolicy, robotsForPath, robotsTxt, siteEnvironment } from './indexing-policy.mjs';
+import { indexingBlock, indexingHeaders, publicRobots, readBuildPolicy, robotsForPath, robotsTxt, siteEnvironment } from './indexing-policy.mjs';
 import manifest from '../migration/route-manifest.json' with { type: 'json' };
 
 const records = new Map(manifest.routes.map(route => [route.path, route]));
@@ -20,7 +20,7 @@ export function assertIndexingMeta(html, expected, label) {
 export function assertApachePolicy(text, environment) {
   const htaccess = text.replaceAll('\r\n', '\n');
   assert.equal(htaccess.match(indexingBlock)?.[0], indexingHeaders(environment), 'Apache indexing policy must match the selected environment');
-  assert.doesNotMatch(htaccess, /Header\s+(?:always\s+)?(?:set|add|append|merge)\s+X-Robots-Tag[^\n]*(?:noindex|none)/i, 'Only the HUD child configuration may set noindex');
+  assert.doesNotMatch(htaccess, /Header\s+(?:always\s+)?(?:set|add|append|merge)\s+X-Robots-Tag[^\n]*(?:noindex|none)/i, 'No blanket noindex header allowed');
 }
 
 export async function checkBuiltIndexing(root, expectedEnvironment) {
@@ -55,16 +55,9 @@ export async function checkBuiltIndexing(root, expectedEnvironment) {
   assert.deepEqual(urls, [...expectedSitemap].sort(), 'Only eligible, self-canonical public pages belong in the sitemap');
   assert.equal(await fs.readFile(path.join(root, 'robots.txt'), 'utf8'), robotsTxt(policy.environment));
   assertApachePolicy(await fs.readFile(path.join(root, '.htaccess'), 'utf8'), policy.environment);
-  const hud = await fs.readFile(path.join(root, 'hud/index.php'), 'utf8');
-  assert.match(hud, /header\('X-Robots-Tag: noindex, nofollow, noarchive'\)/, 'HUD must retain its PHP noindex response header');
-  assert.match(hud, /<meta name="robots" content="noindex,nofollow,noarchive">/, 'HUD must retain its protected HTML metadata');
-  assert.match(hud, /if \(!\$authenticated\) hudFail\(401,/, 'HUD data must still require authentication');
-  assert.match(await fs.readFile(path.join(root, 'hud/.htaccess'), 'utf8'), /X-Robots-Tag "noindex, nofollow, noarchive"/);
-  for (const filename of ['hud/config.json', 'hud/data.json', 'hud/dashboard.json', 'hud/reporting-oauth.json']) {
-    await assert.rejects(fs.access(path.join(root, filename)), /ENOENT/, 'Private data or credentials must never ship');
-  }
+  await assert.rejects(fs.lstat(path.join(root, 'hud')), {code:'ENOENT'}, 'Retired dashboard must not ship');
   assert.ok(indexable > 0 && urls.length > 0);
-  return { environment: policy.environment, indexableHtml: indexable, protectedHtml: protectedCount, sitemapUrls: urls.length, canonicalOrigin: policy.canonicalOrigin, hudProtected: true };
+  return { environment: policy.environment, indexableHtml: indexable, protectedHtml: protectedCount, sitemapUrls: urls.length, canonicalOrigin: policy.canonicalOrigin };
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
